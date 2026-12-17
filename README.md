@@ -1,4 +1,5 @@
 # anuncio-cavitation-ltimas-plazas
+
 BodyShape Wellness (Sliema, Malta): social media content made with Claude Code.
 
 ## Contents
