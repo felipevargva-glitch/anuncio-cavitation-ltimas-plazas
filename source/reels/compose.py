@@ -1,0 +1,115 @@
+import cv2, numpy as np, subprocess, sys, os
+from clean import clean, mask_of, apply_mask
+V2='../v2/'
+FPS=30; TOTAL=106.17; N=int(round(TOTAL*FPS))
+# segments: name, start_time(out), duration, source, src_start, clean?, transition
+SEG=[('H',0.0,2.5,V2+'g8277.mp4',14.6,False,'fadein'),
+     ('C',2.5,41.87,'base.mp4',0.0,True,'cutzoom'),
+     ('P',44.37,29.70,V2+'g8276.mp4',0.0,False,'blackin'),
+     ('T',74.07,26.77,V2+'g8277.mp4',0.0,False,'card'),
+     ('E',100.84,5.33,V2+'endclip.mp4',0.0,False,'dip')]
+class Reader:
+    def __init__(s,path,start):
+        s.cap=cv2.VideoCapture(path); s.cap.set(cv2.CAP_PROP_POS_FRAMES,int(round(start*FPS))); s.last=None
+    def read(s):
+        ok,f=s.cap.read()
+        if ok:
+            if f.shape[:2]!=(1920,1080): f=cv2.resize(f,(1080,1920),interpolation=cv2.INTER_LANCZOS4)
+            s.last=f
+        return s.last.copy()
+def zoom(f,sc,cx=540,cy=960):
+    if abs(sc-1)<1e-4: return f
+    M=np.float32([[sc,0,cx-sc*cx],[0,sc,cy-sc*cy]])
+    return cv2.warpAffine(f,M,(1080,1920),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+def ease(x): x=min(max(x,0),1); return x*x*(3-2*x)
+def card_frame(bg,fg,p):
+    # fg as rounded card scaled/rotated over darkened blurred bg
+    b=cv2.GaussianBlur(bg,(0,0),25); b=(b*0.45).astype(np.uint8)
+    sc=0.55+0.45*p; rot=-7*(1-p)
+    w,h=int(1080*sc),int(1920*sc)
+    card=cv2.resize(fg,(w,h)); r=int(60*(1-p))+2; bw=int(14*(1-p))
+    mask=np.zeros((h,w),np.uint8); cv2.rectangle(mask,(r,0),(w-r,h),255,-1); cv2.rectangle(mask,(0,r),(w,h-r),255,-1)
+    for cx,cy in [(r,r),(w-r,r),(r,h-r),(w-r,h-r)]: cv2.circle(mask,(cx,cy),r,255,-1)
+    if bw>0:
+        inner=cv2.erode(mask,np.ones((bw*2+1,bw*2+1),np.uint8)); card[(mask>0)&(inner==0)]=(245,245,245)
+    M=cv2.getRotationMatrix2D((w/2,h/2),rot,1.0); M[0,2]+=540-w/2; M[1,2]+=960-h/2
+    cw=cv2.warpAffine(card,M,(1080,1920)); mw=cv2.warpAffine(mask,M,(1080,1920)).astype(np.float32)[...,None]/255
+    sh=cv2.GaussianBlur(cv2.warpAffine(mask,M+np.float32([[0,0,0],[0,0,24]]),(1080,1920)).astype(np.float32),(0,0),25)[...,None]/255
+    b=(b*(1-0.5*sh)).astype(np.float32)
+    return (b*(1-mw)+cw*mw).astype(np.uint8)
+def transition(kind,prev,cur,i):
+    if kind=='fadein':
+        n=10; return (cur*ease(i/n)).astype(np.uint8) if i<n else cur
+    if kind=='flash':
+        n=12
+        if i>=n: return cur
+        z=zoom(cur,1.12-0.12*ease(i/n)); w=max(0,1-i/6)
+        return cv2.addWeighted(z,1-w,np.full_like(z,255),w,0)
+    if kind=='blackin':
+        n=12
+        return (zoom(cur,1.1-0.1*ease(i/n))*ease((i+1)/n)).astype(np.uint8) if i<n else cur
+    if kind=='cutzoom':
+        n=9
+        return zoom(cur,1.08-0.08*ease(i/n)) if i<n else cur
+    if kind=='whip':
+        n=10
+        if i>=n: return cur
+        p=ease((i+1)/n); off=int(1080*p)
+        canvas=np.zeros_like(cur); canvas[:, :1080-off]=prev[:, off:]; canvas[:, 1080-off:]=cur[:, :off]
+        k=int(1+120*np.sin(np.pi*p)); return cv2.blur(canvas,(k,1))
+    if kind=='card':
+        n=20
+        if i>=n: return cur
+        return card_frame(prev,cur,ease((i+1)/n))
+    if kind=='dip':
+        n=14
+        if i>=n: return cur
+        p=i/n
+        if p<0.5: return (zoom(prev,1+0.15*p*2)*(1-p*2)).astype(np.uint8)
+        return (zoom(cur,1.15-0.15*(p-0.5)*2)*((p-0.5)*2)).astype(np.uint8)
+    return cur
+def premasks():
+    cap=cv2.VideoCapture('base.mp4'); out=[]
+    for i in range(1257):
+        ok,f=cap.read(); out.append(np.packbits(mask_of(f)>0))
+    return out
+MASKS=None
+def frames(only=None):
+    global MASKS
+    if MASKS is None: MASKS=premasks()
+    prev=None
+    for si,(name,t0,dur,path,ss,cl,tr) in enumerate(SEG):
+        n0=int(round(t0*FPS)); n1=int(round((t0+dur)*FPS)) if si<len(SEG)-1 else N
+        rd=Reader(path,ss)
+        for n in range(n0,n1):
+            f=rd.read()
+            if cl:
+                k=n-n0; u=np.zeros(240*1080,bool)
+                for j in range(max(0,k-4),min(len(MASKS),k+5)): u|=np.unpackbits(MASKS[j])[:240*1080].astype(bool)
+                f=apply_mask(f,(u.reshape(240,1080)*255).astype(np.uint8))
+            loc=(n-n0)/max(1,(n1-n0))
+            if name!='C': f=zoom(f,1.0+0.05*loc)            # slow cinematic push-in
+            if name=='E': f=(f*0.78).astype(np.uint8)
+            if prev is not None or tr=='fadein': f2=transition(tr,prev if prev is not None else f,f,n-n0)
+            else: f2=f
+            yield n,f2
+            last=f
+        prev=last
+def overlay(f,n):
+    ov=cv2.imread(f'frames2/{n:05d}.png',cv2.IMREAD_UNCHANGED)
+    if ov is None: return f
+    a=ov[...,3:4].astype(np.float32)/255
+    return (f*(1-a)+ov[...,:3]*a).astype(np.uint8)
+if __name__=='__main__':
+    if len(sys.argv)>1 and sys.argv[1]=='preview':
+        want=set(int(float(x)*FPS) for x in sys.argv[2:])
+        for n,f in frames():
+            if n in want: cv2.imwrite(f'pv_{n}.png',overlay(f,n))
+            if n>max(want): break
+        sys.exit()
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-i','mix.m4a',
+      '-map','0:v','-map','1:a','-t',str(TOTAL),'-c:v','libx264','-preset','medium','-crf','18','-profile:v','high','-pix_fmt','yuv420p',
+      '-c:a','aac','-b:a','192k','-movflags','+faststart','/home/user/bodyshape_ear_candle_full_reel_1080.mp4'],stdin=subprocess.PIPE)
+    for n,f in frames():
+        p.stdin.write(overlay(f,n).tobytes())
+    p.stdin.close(); p.wait(); print('done')

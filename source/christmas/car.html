@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600&family=Cormorant+Garamond:wght@600;700&display=block" rel="stylesheet">
+<script src="logo_tree.js"></script><script src="logo.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{overflow:hidden;font-family:Poppins,sans-serif;color:#efe5d3}
+#c{position:relative;overflow:hidden;background:radial-gradient(ellipse 85% 60% at 50% 45%,#3a2a1f,#22170f 60%,#140d08)}
+.abs{position:absolute}
+.gold{background:linear-gradient(110deg,#a77a3c,#f2dcaa 30%,#c79a55 50%,#f7e6bd 70%,#a87b3f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.goldbg{background:linear-gradient(110deg,#a77a3c,#f2dcaa 30%,#c79a55 50%,#f7e6bd 70%,#a87b3f)}
+.col{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.kick{font-size:22px;letter-spacing:9px;font-weight:500;color:#d9bd8a}
+.script{font-family:'Pinyon Script';line-height:1;padding:0 30px 20px}
+.serif{font-family:'Playfair Display';font-weight:400;line-height:1.02;color:#f4ecdf}
+.body{font-weight:300;color:#cdbda8;line-height:1.55}
+.rule{display:flex;align-items:center;gap:16px}
+.rule i{display:block;width:110px;height:1.5px}
+.rule em{display:block;width:11px;height:11px;transform:rotate(45deg)}
+.btn{border:1.6px solid #d2b071;color:#f2dcaa;font-weight:500;letter-spacing:5px;border-radius:60px}
+.btnf{color:#2a1d15;font-weight:600;letter-spacing:4px;border-radius:60px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.chip{border:1.4px solid rgba(210,176,113,.75);border-radius:50px;color:#f2e6cf;font-weight:400;letter-spacing:1px;white-space:nowrap;background:rgba(30,20,14,.55)}
+.frame{position:absolute;border:1.5px solid rgba(210,176,113,.55);pointer-events:none}
+.frame2{position:absolute;border:.8px solid rgba(210,176,113,.3);pointer-events:none}
+</style></head><body><div id="c"></div>
+<script>
+const q=new URLSearchParams(location.search), car=q.get('car')||'A', n=+(q.get('n')||1);
+const W=1080,H=1350;
+const c=document.getElementById('c'); c.style.width=W+'px'; c.style.height=H+'px'; document.body.style.width=W+'px';document.body.style.height=H+'px';
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+const TOT=car==='A'?6:7, first=n===1, last=n===TOT;
+let h='';
+const seed=n*97+(car==='A'?0:500);
+for(let i=0;i<26;i++){const x=rnd(i+seed)*W,y=rnd(i+50+seed)*H,r=8+rnd(i+90+seed)*44,o=.05+rnd(i+130+seed)*.15;
+ h+=`<div class="abs" style="left:${x-r}px;top:${y-r}px;width:${2*r}px;height:${2*r}px;border-radius:50%;background:radial-gradient(circle,rgba(246,214,150,${o*1.6}),rgba(246,214,150,${o}) 45%,rgba(246,214,150,0) 72%);filter:blur(${1+rnd(i+7)*4}px)"></div>`;}
+const flake=(x,y,s,o,rot)=>`<svg class="abs" style="left:${x}px;top:${y}px;opacity:${o};transform:rotate(${rot}deg)" width="${s}" height="${s}" viewBox="-50 -50 100 100"><g stroke="#e8cf99" stroke-width="3.2" stroke-linecap="round" fill="none">${[0,60,120].map(a=>`<g transform="rotate(${a})"><path d="M0-46V46M0-30l-10-10M0-30l10-10M0 30l-10 10M0 30l10 10"/></g>`).join('')}</g><circle r="5" fill="#e8cf99"/></svg>`;
+for(let i=0;i<12;i++){const x=rnd(i+300+seed)*W,y=rnd(i+400+seed)*H; if(Math.abs(x-W/2)<330&&y>H*.15&&y<H*.88) continue; h+=flake(x,y,14+rnd(i+500)*24,.25+rnd(i+600)*.4,rnd(i)*60);}
+function sprig(x,y,len,ang,flip){let p='';const k=13;
+ for(let i=1;i<k;i++){const t=i/k*len, l=34*(1-i/k*.55);p+=`<path d="M${t} 0 l${-l*.55} ${-l}"/><path d="M${t} 0 l${-l*.55} ${l}"/>`;}
+ return `<svg class="abs" style="left:${x}px;top:${y}px;overflow:visible" width="1" height="1"><g transform="rotate(${ang}) scale(1,${flip?-1:1})" stroke="#c9a463" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".9"><path d="M0 0H${len}" stroke-width="3.2"/>${p}</g></svg>`;}
+function ornament(x,len,r,col){return `<div class="abs" style="left:${x}px;top:0;width:2px;height:${len}px;background:linear-gradient(#c9a463,#e8cf99)"></div><div class="abs" style="left:${x-9}px;top:${len-4}px;width:20px;height:13px;border-radius:3px;background:linear-gradient(#e8cf99,#a77a3c)"></div><div class="abs" style="left:${x+1-r}px;top:${len+6}px;width:${2*r}px;height:${2*r}px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff4dc,${col} 30%,#5a3d1c 100%);box-shadow:0 12px 30px rgba(0,0,0,.45)"></div>`;}
+if(first||last){h+=sprig(-30,40,330,18,false)+sprig(-20,120,260,38,true)+sprig(W+30,40,330,162,true)+sprig(W+20,120,260,142,false);
+ h+=ornament(150,150,30,'#d6aa62')+ornament(920,110,24,'#8e2f2a')+ornament(1000,190,18,'#d6aa62');}
+else { h+=sprig(W+30,40,260,162,true)+sprig(W+20,110,200,142,false)+ornament(960,90,20,'#8e2f2a'); }
+h+=`<div class="frame" style="inset:28px"></div><div class="frame2" style="inset:38px"></div>`;
+const logo=(y,s,x)=>`<div class="abs" style="left:${x??(W-s)/2}px;top:${y}px;width:${s}px;height:${s}px">${logoSVG('#E6CF9F','lg'+y)}</div>`;
+const rule=`<div class="rule"><i class="goldbg"></i><em class="goldbg"></em><i class="goldbg"></i></div>`;
+// header for inner slides
+if(!first&&!last){ h+=logo(78,74,84)+`<div class="abs kick" style="left:176px;top:104px;font-size:17px;letter-spacing:6px">BODYSHAPE WELLNESS</div>`; }
+else { h+=logo(110,118)+`<div class="col" style="top:246px"><div class="kick" style="font-size:19px">BODYSHAPE WELLNESS · SLIEMA</div></div>`; }
+// page indicator + swipe
+h+=`<div class="abs" style="left:0;right:0;bottom:70px;display:flex;justify-content:center;gap:12px">${Array.from({length:TOT},(_,i)=>`<i style="display:block;width:${i+1===n?34:10}px;height:10px;border-radius:6px;background:${i+1===n?'#e0c287':'rgba(224,194,135,.35)'}"></i>`).join('')}</div>`;
+if(!last) h+=`<div class="abs kick" style="right:78px;bottom:62px;font-size:17px;letter-spacing:5px;color:#d9bd8a">SWIPE <span style="font-size:24px">→</span></div>`;
+const num=k=>`<div class="serif gold" style="font-size:150px;font-weight:600;line-height:1">${k}</div>`;
+const icon=(d,s=120)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" stroke="#e0c287" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I={
+ gift:'<rect x="10" y="26" width="44" height="30" rx="2"/><rect x="7" y="18" width="50" height="9" rx="2"/><path d="M32 18v38M32 18c-4-9-15-10-15-3 0 4 8 3 15 3zm0 0c4-9 15-10 15-3 0 4-8 3-15 3z"/>',
+ leaf:'<path d="M50 12C30 13 16 26 15 46l-4 8M15 46c15 0 27-9 31-22M21 38h14M27 28h14"/>',
+ heart:'<path d="M32 52S10 39 10 24a11 11 0 0122-3 11 11 0 0122 3c0 15-22 28-22 28z"/>',
+ clock:'<circle cx="32" cy="32" r="22"/><path d="M32 18v15l10 6"/>',
+ chat:'<path d="M12 14h40a4 4 0 014 4v22a4 4 0 01-4 4H28l-10 8v-8h-6a4 4 0 01-4-4V18a4 4 0 014-4z"/><path d="M20 26h24M20 33h16"/>',
+ pen:'<path d="M14 50l4-14 26-26 10 10-26 26zM40 14l10 10M14 50l14-4"/>',
+ cal:'<rect x="10" y="14" width="44" height="40" rx="3"/><path d="M10 26h44M22 8v10M42 8v10M22 38h6M36 38h6M22 46h6"/>',
+ wind:'<path d="M8 26h32a8 8 0 10-8-8M8 36h42a8 8 0 11-8 8M8 46h18"/>',
+ moon:'<path d="M44 42A20 20 0 0124 16a20 20 0 1020 26z"/><path d="M46 12v8M42 16h8"/>',
+ drop:'<path d="M32 8s16 18 16 30a16 16 0 01-32 0C16 26 32 8 32 8z"/><path d="M24 40a8 8 0 008 8"/>',
+ walk:'<circle cx="34" cy="10" r="5"/><path d="M30 20l-8 14 8 4M30 20l8 10 8 2M30 20l-2 18-8 18M28 38l10 6 2 14"/>',
+ lotus:'<path d="M32 50c-8-6-10-16-0-30 10 14 8 24 0 30z"/><path d="M32 50C22 50 12 44 10 32c10 0 18 6 22 18zM32 50c10 0 20-6 22-18-10 0-18 6-22 18z"/>'};
+const card=(ic,t,d)=>`<div style="display:flex;align-items:center;gap:34px;width:880px;padding:36px 40px;border:1.4px solid rgba(210,176,113,.5);border-radius:22px;background:rgba(30,20,14,.55);text-align:left">${icon(I[ic],78)}<div><div class="serif" style="font-size:44px">${t}</div><div class="body" style="font-size:25px;margin-top:8px">${d}</div></div></div>`;
+let m='';
+if(car==='A'){
+ if(n===1) m=`<div class="col" style="top:200px;bottom:150px;justify-content:center"><div class="kick">THIS CHRISTMAS</div><div class="script gold" style="font-size:165px;margin-top:14px">Give the gift</div><div class="serif" style="font-size:110px;margin-top:-30px">of Calm</div><div style="margin-top:40px">${rule}</div><div class="body" style="font-size:30px;margin-top:40px;width:780px">The perfect present for someone who deserves a pause.</div><div class="btnf goldbg" style="margin-top:60px;font-size:23px;padding:20px 50px">€25 GIFT VOUCHER</div></div>`;
+ if(n===2) m=`<div class="col" style="top:200px;bottom:150px;justify-content:center"><div class="kick">WHY A WELLNESS GIFT?</div><div class="serif" style="font-size:78px;margin-top:24px;width:900px">A gift they will <span class="script gold" style="font-size:110px;padding:0 6px">feel</span></div><div style="display:flex;flex-direction:column;gap:22px;margin-top:50px">${card('heart','Thoughtful & personal','Time to relax is the gift everyone needs')}${card('leaf','Body & mind','A holistic moment to slow down and recharge')}${card('clock','No more ideas needed','Perfect for partners, mums, friends & colleagues')}</div></div>`;
+ if(n===3) m=`<div class="col" style="top:200px;bottom:150px;justify-content:center"><div class="kick">THE VOUCHER</div><div class="serif" style="font-size:78px;margin-top:24px">Beautifully presented</div><div style="margin-top:60px;transform:rotate(-3deg);box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 60px rgba(230,190,120,.22);border:2px solid #c9a463"><img src="voucher_front.png" style="display:block;width:840px"></div><div style="margin-top:46px;transform:rotate(2deg);box-shadow:0 20px 50px rgba(0,0,0,.6);border:2px solid #c9a463"><img src="voucher_back.png" style="display:block;width:620px"></div></div>`;
+ if(n===4){const T=['Holistic Massage','Signature Detox','Ear Candle Treatment','Cavitation'];
+  m=`<div class="col" style="top:200px;bottom:150px;justify-content:center"><div class="kick">VALUE</div><div style="display:flex;align-items:baseline;gap:24px;margin-top:10px"><span class="serif gold" style="font-size:230px;font-weight:600;line-height:1">€25</span></div><div class="serif" style="font-size:60px;margin-top:6px">Redeemable against <span style="font-style:italic;color:#e3c68e">any</span> treatment</div><div style="margin-top:40px">${rule}</div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:18px;width:860px;margin-top:46px">${T.map(t=>`<div class="chip" style="font-size:27px;padding:16px 34px">${t}</div>`).join('')}</div><div class="body" style="font-size:24px;margin-top:46px">Valid for 6 months from the date of issue</div></div>`;}
+ if(n===5) m=`<div class="col" style="top:200px;bottom:150px;justify-content:center"><div class="kick">HOW IT WORKS</div><div class="serif" style="font-size:78px;margin-top:24px">Easy as <span class="script gold" style="font-size:110px">1, 2, 3</span></div><div style="display:flex;flex-direction:column;gap:22px;margin-top:50px">${card('chat','1 · Message us','Send us a DM or call +356 9901 5222')}${card('pen','2 · Tell us who it’s for','We prepare the voucher for you')}${card('cal','3 · They book & relax','Any treatment, whenever suits them')}</div></div>`;
+ if(n===6) m=`<div class="col" style="top:200px;bottom:150px;justify-content:center"><div class="script gold" style="font-size:150px">Order yours</div><div class="serif" style="font-size:90px;margin-top:-24px">today</div><div style="margin-top:40px">${rule}</div><div class="body" style="font-size:30px;margin-top:40px;width:760px">Give someone special a moment of calm this Christmas.</div><div class="btnf goldbg" style="margin-top:56px;font-size:24px;padding:22px 54px">SEND US A DM</div><div class="body" style="font-size:24px;margin-top:26px;letter-spacing:2px;color:#d9c7a8">+356 9901 5222 · bodyshapewellness.com</div></div>`;
+}else{
+ const tip=(k,ic,t,d)=>`<div class="col" style="top:200px;bottom:150px;justify-content:center"><div class="kick">TIP ${k} OF 5</div><div style="margin-top:50px">${icon(I[ic],170)}</div><div style="margin-top:24px">${num('0'+k)}</div><div class="serif" style="font-size:92px;margin-top:24px;width:920px">${t}</div><div style="margin-top:36px">${rule}</div><div class="body" style="font-size:33px;margin-top:40px;width:840px">${d}</div></div>`;
+ if(n===1) m=`<div class="col" style="top:200px;bottom:150px;justify-content:center"><div class="kick">CHRISTMAS SELF-CARE</div><div class="serif" style="font-size:280px;font-weight:600;line-height:1;margin-top:20px"><span class="gold">5</span></div><div class="serif" style="font-size:84px;margin-top:20px">ways to stay</div><div class="script gold" style="font-size:180px;margin-top:0px;line-height:1.05">calm</div><div class="serif" style="font-size:62px;margin-top:-6px;font-style:italic">this Christmas</div><div class="btnf goldbg" style="margin-top:50px;font-size:21px;padding:16px 40px">SWIPE FOR TIPS →</div></div>`;
+ if(n===2) m=tip(1,'wind','Breathe before you rush','Take 5 slow, deep breaths before each busy moment. Your nervous system will thank you.');
+ if(n===3) m=tip(2,'moon','Protect your sleep','Late dinners and parties add up. Keep a calm evening routine and switch off screens early.');
+ if(n===4) m=tip(3,'drop','Stay hydrated','Between festive meals and drinks, keep a glass of water close. Your body feels the difference.');
+ if(n===5) m=tip(4,'walk','Move gently','A short walk along the Sliema promenade clears the mind and helps you feel lighter.');
+ if(n===6) m=tip(5,'lotus','Book an hour just for you','Give yourself the same care you give everyone else. A holistic treatment is the perfect reset.');
+ if(n===7) m=`<div class="col" style="top:200px;bottom:150px;justify-content:center"><div class="script gold" style="font-size:150px">Your moment</div><div class="serif" style="font-size:90px;margin-top:-24px">of calm awaits</div><div style="margin-top:40px">${rule}</div><div class="body" style="font-size:30px;margin-top:40px;width:780px">Book your Christmas treatment, or give it as a gift with our €25 voucher.</div><div class="btn" style="margin-top:56px;font-size:23px;padding:20px 50px">BOOK · BODYSHAPEWELLNESS.COM</div><div class="body" style="font-size:24px;margin-top:26px;letter-spacing:2px;color:#d9c7a8">+356 9901 5222 · Sliema</div></div>`;
+}
+if(first||last) m=m.replace('top:200px;bottom:150px','top:300px;bottom:140px');
+c.innerHTML=h+m;
+</script></body></html>

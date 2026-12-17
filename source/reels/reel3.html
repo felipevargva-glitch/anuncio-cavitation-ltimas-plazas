@@ -1,0 +1,169 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:Poppins,sans-serif}
+#root{position:relative;width:1080px;height:1920px}
+.abs{position:absolute}
+.scrim{left:0;right:0;top:1130px;height:420px;background:linear-gradient(180deg,rgba(18,12,9,0),rgba(18,12,9,.32) 35%,rgba(18,12,9,.38) 70%,rgba(18,12,9,0))}
+.cap{left:60px;right:60px;bottom:460px;text-align:center;transform-origin:50% 100%}
+.sm{font-family:'Cormorant Garamond';font-weight:600;font-size:62px;line-height:1.05;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.55)}
+.bg{font-weight:800;font-size:96px;line-height:.98;letter-spacing:-1px;text-transform:uppercase;color:#f6f0e8;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.gold{color:#f2cf9c}
+.w{display:inline-block;white-space:pre}
+.chip{left:50%;top:250px;transform:translateX(-50%);background:rgba(24,17,13,.88);color:#f2cf9c;font-weight:700;font-size:30px;padding:14px 30px;border-radius:40px;white-space:nowrap;border:1px solid rgba(242,207,156,.35)}
+.card{width:300px;height:300px;border-radius:34px;border:9px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:50% 50%}
+.pill{position:absolute;z-index:2;left:50%;bottom:-30px;transform:translateX(-50%);background:#fff;color:#2a1d15;font-weight:700;font-size:27px;padding:8px 22px;border-radius:30px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.q{background:#fff;color:#2a1d15;font-weight:700;font-size:36px;padding:13px 30px;border-radius:50px;box-shadow:0 10px 26px rgba(0,0,0,.35);display:flex;align-items:center;gap:16px;white-space:nowrap}
+.q i{width:18px;height:18px;border-radius:50%;background:#c9995f;display:inline-block}
+#end{left:0;top:0;width:1080px;height:1920px;background:url(end_candle.svg) 0 0/1080px 1920px no-repeat,url(end_photo.jpg) center/cover #1c1411}
+.endscrim{left:0;right:0;top:980px;height:760px;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(20,14,11,.85),rgba(20,14,11,0))}
+.disc{left:110px;right:110px;top:1540px;text-align:center;font-size:23px;line-height:1.45;color:#cbbcad;font-style:italic}
+</style></head><body><div id="root"></div>
+<script>
+const CAPS=[
+[0.0,2.3,'Hi everyone, welcome to','<span class=gold>BodyShape</span>'],
+[2.5,3.85,'How can I','help you today?'],
+[4.0,5.1,'Hi,','Michelle'],
+[5.25,7.0,"I've been having",'trouble'],
+[7.0,8.6,'with','<span class=gold>earwax</span>'],
+[8.75,11.6,'because it','builds up a lot'],
+[12.0,14.1,'When I try to','remove it myself'],
+[14.25,17.8,'it sometimes feels like it just','goes deeper'],
+[18.25,20.1,'So I came here to','have it removed'],
+[20.5,22.6,'Do you feel any','pain?'],
+[23.25,25.8,'Do you feel any','inflammation?'],
+[26.25,30.0,'Or does it feel normal and just','need cleaning?'],
+[30.75,33.1,"During the day, I don't feel",'any pain'],
+[33.5,36.2,'But when you massage it, I feel some','<span class=gold>tension</span>'],
+[36.75,40.15,"Okay, let's do the",'<span class=gold>ear candle<br>treatment</span>'],
+[40.25,41.6,'Okay,',"let's go!"],
+];
+
+const H1=2.5, C0=2.5, CEND=41.87, TOTAL=168.4;
+// [start, name, chip, captions(relative seconds), scrim top, caption bottom]
+const G=t=>'<span class=gold>'+t+'</span>';
+const SECT=[
+ [44.37,'A','Step 1 · Cleansing',[
+   [0.0,2.7,"First of all, I'm going to",'clean you'+'<br>a little bit'],
+   [6.5,8.7,'So...','how do you feel?'],
+   [8.9,10.4,'',G('Okay')]],980,700],
+ [58.6033,'P','Step 2 · Preparation',[
+   [0.0,1.1,'',  'Okay'],
+   [1.15,4.75,'I recommend',G('one per month')],
+   [4.8,8.85,'just one for','both sides'],
+   [8.9,13.55,'especially if you have',G('pain')],
+   [13.6,16.2,'or lymph node','inflammation'],
+   [16.25,19.35,'Why do I recommend','just one?'],
+   [19.4,23.05,"Because it's not just for pain,","it's for "+G('healing')],
+   [23.1,25.7,"Okay, so let's",G('start')]],980,700],
+ [88.3033,'T','Step 3 · The ritual',[
+   [1.45,3.3,'I can see it here','on the ear'],
+   [3.4,4.6,'',G('Look')],
+   [9.85,12.8,'How is this','helping your body?'],
+   [13.4,17.6,'It makes the wax melt','and pushes it'],
+   [17.65,21.2,'up in','this area'],
+   [25.7,26.7,"It's so",G('important')]],1130,460],
+ [115.07,'R','Step 4 · The result',[
+   [0.0,2.6,'Like','this way'],
+   [4.4,8.6,'All this is',G('the wax')],
+   [8.7,12.6,'What is','this?'],
+   [13.5,15.4,'',  'See?'],
+   [19.3,22.4,'This is the',G('final result')]],1130,460],
+ [137.5367,'X',"Therapist's advice",[
+   [0.0,1.65,'So this is the',G('final result')],
+   [1.7,4.95,'I really recommend it',G('once a month')],
+   [5.2,9.25,'This is different from cleaning with','cotton'],
+   [9.3,13.6,'because cotton pushes the dirt','and wax inside'],
+   [13.65,18.9,'and in the future you can have problems with the','lymph nodes'],
+   [19.3,21.95,'So this is a','clean-up'],
+   [22.0,25.5,'I really recommend, come to',G('BodyShape')+'<br>and try it']],1130,460]];
+const E0=163.07;
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+function pop(t,t0,t1,d=0.22){ // returns [opacity, scale]
+  if(t<t0||t>t1) return null;
+  const a=cl((t-t0)/d,0,1), b=cl((t1-t)/0.15,0,1);
+  const e=1-Math.pow(1-a,3); const s=0.8+0.2*e+ (a<1?Math.sin(a*Math.PI)*0.08:0);
+  return [Math.min(e*1.2,1)*b, s];
+}
+
+function easeBack(x){const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}
+function words(html,t,t0,delay,stagger,big){
+  // split on spaces/br while keeping spans
+  const toks=html.replace(/<span class=gold>/g,'§').replace(/<\/span>/g,'¤').replace(/<br>/g,' \n ').split(' ');
+  let out='',i=0,cls='';
+  for(const tk of toks){
+    if(tk==='\n'){out+='<br>';continue;}
+    if(!tk) continue;
+    let w=tk;
+    if(w.startsWith('§')){cls='gold';w=w.slice(1);}
+    let close=false; if(w.endsWith('¤')){close=true;w=w.slice(0,-1);}
+    const lt=t-t0-delay-i*stagger, a=cl(lt/(big?0.32:0.26),0,1);
+    const e=big?easeBack(a):1-Math.pow(1-a,3);
+    const ty=(1-(big?a:e))*(big?60:28), sc=big?(0.55+0.45*e):1, rot=big?(1-a)*-6:0;
+    out+=`<span class="w ${cls}" style="opacity:${cl(a*1.6,0,1)};transform:translateY(${ty}px) scale(${sc}) rotate(${rot}deg)">${w}</span>`+' ';
+    if(close) cls='';
+    i++;
+  }
+  return [out,i];
+}
+function capHTML(t,t0,t1,s,b,extra=''){
+  if(t<t0||t>t1) return '';
+  const out=cl((t1-t)/0.18,0,1);
+  const [sh,n]=words(s,t,t0,0,0.06,false);
+  const [bh]=words(b,t,t0,Math.min(n*0.06,0.3)+0.05,0.09,true);
+  return `<div class="abs cap" style="opacity:${out};transform:translateY(${(1-out)*-20}px)"><div class="sm">${sh}</div><div class="bg">${bh}</div>${extra}</div>`;
+}
+function el(html,style){return `<div class="abs" style="${style}">${html}</div>`}
+function card(t,t0,t1,x,y,rot,inner,bgc,label,col='#2a1d15'){
+  const p=pop(t,t0,t1,0.3); if(!p) return '';
+  return `<div class="abs card" style="left:${x}px;top:${y}px;background:${bgc};color:${col};opacity:${p[0]};transform:rotate(${rot}deg) scale(${p[1]})">${inner}<div class="pill">${label}</div></div>`;
+}
+
+const IMG=f=>`<img src="${f}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:25px">`;
+function logo(){return `<img class="abs" src="logo.png" style="left:902px;top:104px;width:128px;height:128px;border-radius:50%;filter:brightness(1.35)">`;}
+function chip(t,t0,t1,txt,top=250,alt=false){const c=pop(t,t0,t1,0.3); if(!c) return ''; return `<div class="abs chip" style="top:${top}px;opacity:${c[0]};${alt?'background:#f2cf9c;color:#2a1d15':''}">${txt}</div>`;}
+function setBottom(html,b){return html.replace('class="abs cap" style="','class="abs cap" style="bottom:'+b+'px;');}
+function render(T){
+  let h='';
+  if(T<H1){
+    h+=logo();
+    h+=setBottom(capHTML(T,0.15,H1-0.05,'','<span class=gold>ear candle</span>'),720);
+  } else if(T<44.37){
+    const t=T-C0;
+    if(t<CEND){
+      h+='<div class="abs scrim"></div>';
+      h+=chip(t,0.2,CEND,'BodyShape Wellness · Consultation');
+      h+=card(t,0.3,4.0,150,430,-6,`<img src="logo.png" style="width:210px;height:210px;border-radius:50%">`,'#2a1d15','Welcome');
+      h+=card(t,5.3,11.7,610,430,6,IMG('card_ear.jpg'),'#f2dcbc','Ear check');
+      const qs=[[20.5,'Pain?'],[23.25,'Inflammation?'],[26.25,'Just cleaning?']];
+      h+=chip(t,20.4,30.1,'Consultation check',345,true);
+      qs.forEach(([t0,txt],k)=>{const p=pop(t,t0,30.1,0.3); if(p) h+=`<div class="abs q" style="left:${90+k*50}px;top:${440+k*100}px;opacity:${p[0]};transform:rotate(${k%2?3:-3}deg) scale(${p[1]})"><i></i>${txt}</div>`});
+      const ln=pop(t,37.3,CEND,0.4);
+      if(ln) h+=`<svg class="abs" style="left:0;top:0;opacity:${ln[0]}" width="1080" height="1000"><path d="M420 640 Q540 760 660 600" stroke="#f2cf9c" stroke-width="5" fill="none" stroke-dasharray="600" stroke-dashoffset="${600*(1-cl((t-37.3)/0.6,0,1))}"/><circle cx="660" cy="600" r="11" fill="#f2cf9c"/></svg>`;
+      h+=card(t,36.8,CEND,130,400,-6,IMG('card_candle.jpg'),'#f2cf9c','Ear candle');
+      h+=card(t,37.6,CEND,640,330,6,`<div style="font-family:'Cormorant Garamond';font-weight:600;font-size:140px;line-height:1;color:#f6efe6">€35</div>`,'#2a1d15','Only');
+      for(const [a,b,x,y] of CAPS) h+=capHTML(t,a,b,x,y);
+      const fo=cl((41.87-t)/0.45,0,1); if(fo<1) h=`<div style="opacity:${fo}">${h}</div>`;
+    }
+  } else if(T<E0){
+    let k=SECT.length-1; while(SECT[k][0]>T) k--;
+    const [s0,nm,ch,caps,sc,bt]=SECT[k], s1=k+1<SECT.length?SECT[k+1][0]:E0, t=T-s0;
+    h+=logo();
+    h+=`<div class="abs scrim" style="top:${sc}px"></div>`;
+    h+=chip(t,0.25,s1-s0,ch);
+    for(const [a,b,x,y] of caps) h+=setBottom(capHTML(t,a,b,x,y),bt);
+  } else {
+    const t=T-E0; h+=logo();
+    h+=`<div class="abs" style="left:0;right:0;top:1020px;height:900px;background:linear-gradient(180deg,rgba(18,12,9,0),rgba(18,12,9,.75) 30%,rgba(18,12,9,.85))"></div>`;
+    h+=chip(t,0.2,9,'BodyShape Wellness');
+    h+=card(t,0.35,9,130,380,-6,IMG('card_candle.jpg'),'#f2cf9c','Ear candle');
+    h+=card(t,0.6,9,640,330,6,`<div style="font-family:'Cormorant Garamond';font-weight:600;font-size:140px;line-height:1;color:#f6efe6">€35</div>`,'#2a1d15','Only');
+    let c=capHTML(t,0.9,9,'Your moment of calm awaits','<span class=gold>Book now</span>');const u=cl((t-1.6)/0.4,0,1);
+    c=setBottom(c,500).replace(/<\/div><\/div>$/,`</div><div class="sm" style="font-size:44px;margin-top:14px;opacity:${u};transform:translateY(${(1-u)*20}px)">bodyshapewellness.com/reservations</div></div>`);h+=c;
+    const d=pop(t,1.2,9,0.4); if(d) h+=`<div class="abs disc" style="top:1600px;opacity:${d[0]}">Ear candling is a relaxation treatment, not a medical one. It is not proven to remove earwax and never replaces professional ear care.</div>`;
+  }
+  document.getElementById('root').innerHTML=h;
+}
+window.render=render;
+</script></body></html>

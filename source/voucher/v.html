@@ -1,0 +1,144 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1240px;height:591px;overflow:hidden;font-family:Poppins,sans-serif}
+.card{position:relative;width:1240px;height:591px;overflow:hidden}
+.gold{background:linear-gradient(120deg,#b8894a,#f3d9a4 30%,#c99a5b 52%,#f6e2b8 72%,#a87b3f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.goldbg{background:linear-gradient(120deg,#b8894a,#f3d9a4 30%,#c99a5b 52%,#f6e2b8 72%,#a87b3f)}
+.left{position:absolute;left:0;top:0;width:760px;height:591px;background:#2c1e15 url(left_flat.jpg) -17.714285714285715px -17.714285714285715px/777.7142857142857px 626.4285714285714px no-repeat}
+.right{position:absolute;left:760px;top:0;right:0;height:591px;background:radial-gradient(ellipse at 30% 20%,#efe4d3,#e2d1b8 70%,#d6c19f)}
+.frame{position:absolute;inset:18px;border:1.5px solid #c9a670;pointer-events:none}
+.frame2{position:absolute;inset:25px;border:.6px solid #b3925f;pointer-events:none}
+.divider{position:absolute;left:758px;top:0;width:4px;height:591px}
+.logo{position:absolute;left:62px;top:58px;width:118px;height:118px}
+.brand{position:absolute;left:198px;top:80px;color:#e9d3ad;font-family:'Cormorant Garamond';font-weight:600;font-size:23px;letter-spacing:7px}
+.brand small{display:block;font-family:Poppins;font-weight:300;font-size:11.5px;letter-spacing:5px;color:#bfa786;margin-top:6px}
+.script{position:absolute;left:58px;top:178px;font-family:'Pinyon Script';font-size:132px;line-height:1.1;padding:0 20px 10px 4px}
+.sub{position:absolute;left:66px;top:350px;width:610px;color:#e7d8c4;font-family:'Cormorant Garamond';font-style:italic;font-size:25px;line-height:1.35}
+.foot{position:absolute;left:66px;bottom:52px;right:60px;display:flex;gap:26px;color:#cdb795;font-size:12.5px;letter-spacing:.6px;font-weight:300}
+.foot b{font-weight:500;color:#ecd7b3}
+.amt{position:absolute;left:0;top:0;width:480px;height:591px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:10px}
+.amt .lab{font-size:13px;letter-spacing:6px;color:#7a5a3c;font-weight:600}
+.amt .val{font-family:'Cormorant Garamond';font-weight:700;font-size:210px;line-height:.9;margin-top:6px;letter-spacing:-2px;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.dg{background:linear-gradient(115deg,#4f331c,#7d5530 30%,#a77b4c 48%,#6e4a28 66%,#452c17);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 4px rgba(90,60,30,.25))}
+.eur{font-size:134px;vertical-align:top;position:relative;top:14px;margin-right:4px}
+.amt .val.sm{font-size:92px;margin:16px 0 10px}
+.amt .orn{margin-top:14px !important;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:2px}
+.amt .orn i{display:block;width:70px;height:1.2px}
+.amt .orn em{width:7px;height:7px;transform:rotate(45deg);display:block}
+.fields{position:absolute;left:70px;top:318px;width:340px}
+.f{display:flex;align-items:flex-end;gap:12px;margin-bottom:19px}
+.f span{font-size:11.5px;letter-spacing:3px;color:#7a5a3c;font-weight:500;white-space:nowrap;min-width:92px}
+.f div{flex:1;border-bottom:1px solid #b99467;height:22px}
+.no{position:absolute;right:56px;bottom:48px;font-size:11px;letter-spacing:2.5px;color:#9a7a58}
+/* back */
+.back{background:radial-gradient(ellipse at 50% 30%,#efe4d3,#e2d1b8 75%,#d6c19f)}
+.bl{position:absolute;left:70px;top:60px;width:560px}
+.h{font-family:'Cormorant Garamond';font-weight:700;font-size:34px;color:#3a281c;letter-spacing:1px}
+.ln{width:80px;height:2px;margin:12px 0 20px}
+.terms{list-style:none;color:#5b4433;font-size:13.2px;line-height:1.62}
+.terms li{padding-left:22px;position:relative;margin-bottom:6px}
+.terms li:before{content:'';position:absolute;left:2px;top:8px;width:6px;height:6px;transform:rotate(45deg);background:#c49a62}
+.br{position:absolute;left:700px;top:0;right:0;height:591px;background:linear-gradient(160deg,#2b1d15,#3d2a1e);color:#e8d4b2}
+.br .lg{position:absolute;left:50%;top:58px;width:150px;margin-left:-75px}
+.br .nm{position:absolute;left:0;right:0;top:222px;text-align:center;font-family:'Cormorant Garamond';font-weight:600;font-size:25px;letter-spacing:7px}
+.ct{position:absolute;left:62px;right:50px;top:300px}
+.ct div{display:flex;gap:16px;align-items:flex-start;margin-bottom:17px;font-size:14px;font-weight:300;line-height:1.45;color:#eedcc0}
+.ct svg{flex:none;width:20px;height:20px;margin-top:1px}
+.bk{position:absolute;left:70px;bottom:50px;font-family:'Cormorant Garamond';font-style:italic;font-size:21px;color:#6a4d36}
+.bk b{font-style:normal;font-family:Poppins;font-weight:600;font-size:14px;letter-spacing:2px;color:#a3763f;margin-left:8px}
+</style><script src="logo_tree.js"></script><script src="logo.js"></script></head><body><div id="root"></div>
+<script>
+const q=new URLSearchParams(location.search), v=q.get('v')||'50', side=q.get('side')||'front';
+const ic={ph:'<path d="M6.6 10.8a15.5 15.5 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1L6.6 10.8z"/>',
+ web:'<path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-2.9a15.7 15.7 0 00-1.4-3.6A8 8 0 0118.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8 8 0 010-4h3.4a16.5 16.5 0 000 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 015.1 16zm2.9-8H5.1a8 8 0 014.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 010-4h4.6a14.7 14.7 0 010 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 01-4.3 3.6zM16.3 14a16.5 16.5 0 000-4h3.4a8 8 0 010 4h-3.4z"/>',
+ pin:'<path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/>',
+ mail:'<path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.2l-8 5-8-5V6l8 5 8-5v2.2z"/>'};
+const I=k=>`<svg viewBox="0 0 24 24" fill="#d9b67f">${ic[k]}</svg>`;
+let h;
+if(side==='front'){
+ const open=v==='open';
+ h=`<div class="card"><div class="left">
+  <div class="logo">${logoSVG('#F2EBD9','a')}</div>
+  <div class="brand" style="top:104px">BODYSHAPE WELLNESS</div>
+  <div class="script gold">Gift Voucher</div>
+  <div class="sub">A moment of calm, wrapped as a gift. Treat someone special to a relaxing wellness experience.</div>
+  <div class="foot"><span><b>T</b>&nbsp; +356 9901 5222</span><span><b>W</b>&nbsp; bodyshapewellness.com</span><span><b>E</b>&nbsp; info@bodyshapewellness.com</span></div>
+ </div>
+ <div class="divider goldbg"></div>
+ <div class="right">
+  <div class="amt">
+   ${open?`<div class="val sm" style="display:flex;align-items:flex-end;justify-content:center;gap:10px"><span class=gold>€</span><span style="display:block;width:190px;height:2px;margin-bottom:22px;background:#b99467"></span></div>`:`<div class="val dg"><span class="eur">€</span>${v}</div>`}
+   <div class="orn"><i class="goldbg"></i><em class="goldbg"></em><i class="goldbg"></i></div></div>
+  
+ </div>
+ <div class="frame"></div><div class="frame2"></div></div>`;
+}else{
+ h=`<div class="card back">
+ <div class="bl"><div class="h">Terms &amp; Conditions</div><div class="ln goldbg"></div>
+ <ul class="terms">
+  <li>Valid for 6 months from the date of issue, unless stated otherwise.</li>
+  <li>Redeemable against any treatment or service at BodyShape Wellness.</li>
+  <li>Advance booking is required. Please mention your voucher when booking.</li>
+  <li>The original voucher must be presented at the time of the appointment.</li>
+  <li>Not exchangeable for cash and non-refundable. Lost vouchers cannot be replaced.</li>
+  <li>Any remaining balance stays on the voucher until the expiry date.</li>
+  <li>Cancellations with less than 24 hours’ notice may forfeit the voucher value.</li>
+ </ul></div>
+ <div class="bk">Book your moment of calm <b>BODYSHAPEWELLNESS.COM/RESERVATIONS</b></div>
+ <div class="divider goldbg" style="left:698px"></div>
+ <div class="br"><div class="lg" style="height:150px">${logoSVG('#F2EBD9','b')}</div><div class="nm gold">BODYSHAPE WELLNESS</div>
+  <div class="ct">
+   <div>${I('ph')}<span>+356 9901 5222</span></div>
+   <div>${I('web')}<span>www.bodyshapewellness.com</span></div>
+   <div>${I('mail')}<span>info@bodyshapewellness.com</span></div>
+   <div>${I('pin')}<span>1a Triq Manwel Dimech, Tas-Sliema SLM 1059,<br>Sliema SLM 1056, Malta</span></div>
+  </div></div>
+ <div class="frame"></div><div class="frame2"></div></div>`;
+}
+document.getElementById('root').innerHTML=h;
+window.svgText=()=>{
+ const G={gold:[[0,'#b8894a'],[.3,'#f3d9a4'],[.52,'#c99a5b'],[.72,'#f6e2b8'],[1,'#a87b3f']],dg:[[0,'#4f331c'],[.3,'#7d5530'],[.48,'#a77b4c'],[.66,'#6e4a28'],[1,'#452c17']]};
+ let n=0;
+ document.querySelectorAll('.gold,.dg').forEach(el=>{
+  const kind=el.classList.contains('dg')?'dg':'gold';el.style.filter='none';
+  const er=el.getBoundingClientRect(), id='g'+(n++);
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const tns=[];while(walker.nextNode())if(walker.currentNode.textContent.trim())tns.push(walker.currentNode);
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" style="position:fixed;left:${er.left}px;top:${er.top}px;overflow:visible;z-index:50;pointer-events:none" width="${er.width}" height="${er.height}"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${er.width}" y2="${er.height*0.6}">${G[kind].map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient></defs>`;
+  for(const tn of tns){
+   const sp=document.createElement('span');tn.parentNode.insertBefore(sp,tn);sp.appendChild(tn);
+   const mk=document.createElement('span');mk.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';sp.appendChild(mk);
+   const r=sp.getBoundingClientRect(),base=mk.getBoundingClientRect().bottom,cs=getComputedStyle(sp);
+   svg+=`<text x="${r.left-er.left}" y="${base-er.top}" fill="url(#${id})" style="font-family:${cs.fontFamily.replace(/"/g,"'")};font-size:${cs.fontSize};font-weight:${cs.fontWeight};font-style:${cs.fontStyle};letter-spacing:${cs.letterSpacing};font-variant-numeric:${cs.fontVariantNumeric}" xml:space="preserve">${tn.textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text>`;
+   mk.remove();
+  }
+  svg+='</svg>';
+  el.style.visibility='hidden';
+  document.body.insertAdjacentHTML('beforeend',svg);
+ });
+};
+const B=parseFloat(q.get('bleed')||0), S=parseFloat(q.get('slug')||0);
+if(B||S){
+ const W=1240,H=591,O=B+S,TW=W+2*O,TH=H+2*O;
+ document.body.style.width=TW+'px';document.body.style.height=TH+'px';
+ const card=document.querySelector('.card');
+ const wrap=document.createElement('div');wrap.style.cssText=`position:relative;width:${TW}px;height:${TH}px;background:#fff;overflow:hidden`;
+ const bg=document.createElement('div');bg.style.cssText=`position:absolute;left:${S}px;top:${S}px;width:${W+2*B}px;height:${H+2*B}px`;
+ const mk=(cls,l,w,extra='')=>{const d=document.createElement('div');d.className=cls;d.style.cssText=`position:absolute;left:${l}px;top:0;width:${w}px;height:${H+2*B}px;right:auto;${extra}`;bg.appendChild(d);return d;};
+ if(side==='front'){
+  {const l=mk('',0,B+760,'overflow:hidden');l.innerHTML=`<img src="left_flat.jpg" style="position:absolute;left:0;top:0;width:100%;height:100%">`;}mk('right',B+760,W+B-760);mk('goldbg',B+758,4);
+  card.querySelector('.left').style.background='none';card.querySelector('.right').style.background='none';
+ }else{
+  const c=mk('back',0,W+2*B);mk('br',B+700,W+B-700);mk('goldbg',B+698,4);
+  card.style.background='none';card.querySelector('.br').style.background='none';
+ }
+ card.querySelectorAll('.divider').forEach(d=>d.style.display='none');
+ card.style.position='absolute';card.style.left=O+'px';card.style.top=O+'px';
+ wrap.appendChild(bg);wrap.appendChild(card);
+ if(S){const t=0.55,g=4;const L=(x,y,w,h)=>{const d=document.createElement('div');d.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:#000`;wrap.appendChild(d)};
+  for(const x of [O,O+W]){L(x-t/2,0,t,S-g);L(x-t/2,TH-S+g,t,S-g);}
+  for(const y of [O,O+H]){L(0,y-t/2,S-g,t);L(TW-S+g,y-t/2,S-g,t);}}
+ document.getElementById('root').appendChild(wrap);
+}
+</script></body></html>

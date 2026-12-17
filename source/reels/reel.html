@@ -1,0 +1,115 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:Poppins,sans-serif}
+#root{position:relative;width:1080px;height:1920px}
+.abs{position:absolute}
+.scrim{left:0;right:0;top:1130px;height:420px;background:linear-gradient(180deg,rgba(18,12,9,0),rgba(18,12,9,.32) 35%,rgba(18,12,9,.38) 70%,rgba(18,12,9,0))}
+.cap{left:60px;right:60px;bottom:460px;text-align:center;transform-origin:50% 100%}
+.sm{font-family:'Cormorant Garamond';font-weight:600;font-size:62px;line-height:1.05;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.55)}
+.bg{font-weight:800;font-size:96px;line-height:.98;letter-spacing:-1px;text-transform:uppercase;color:#f6f0e8;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.gold{color:#f2cf9c}
+.w{display:inline-block;white-space:pre}
+.chip{left:50%;top:250px;transform:translateX(-50%);background:rgba(24,17,13,.88);color:#f2cf9c;font-weight:700;font-size:30px;padding:14px 30px;border-radius:40px;white-space:nowrap;border:1px solid rgba(242,207,156,.35)}
+.card{width:300px;height:300px;border-radius:34px;border:9px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:50% 50%}
+.pill{position:absolute;z-index:2;left:50%;bottom:-30px;transform:translateX(-50%);background:#fff;color:#2a1d15;font-weight:700;font-size:27px;padding:8px 22px;border-radius:30px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.q{background:#fff;color:#2a1d15;font-weight:700;font-size:36px;padding:13px 30px;border-radius:50px;box-shadow:0 10px 26px rgba(0,0,0,.35);display:flex;align-items:center;gap:16px;white-space:nowrap}
+.q i{width:18px;height:18px;border-radius:50%;background:#c9995f;display:inline-block}
+#end{left:0;top:0;width:1080px;height:1920px;background:url(end_candle.svg) 0 0/1080px 1920px no-repeat,url(end_photo.jpg) center/cover #1c1411}
+.endscrim{left:0;right:0;top:980px;height:760px;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(20,14,11,.85),rgba(20,14,11,0))}
+.disc{left:110px;right:110px;top:1540px;text-align:center;font-size:23px;line-height:1.45;color:#cbbcad;font-style:italic}
+</style></head><body><div id="root"></div>
+<script>
+const CAPS=[
+[0.25,2.3,'Hi everyone, welcome to','<span class=gold>BodyShape</span>'],
+[2.5,3.85,'How can I','help you today?'],
+[4.0,5.1,'Hi,','Michelle'],
+[5.25,7.0,"I've been having",'trouble'],
+[7.0,8.6,'with','<span class=gold>earwax</span>'],
+[8.75,11.6,'because it','builds up a lot'],
+[12.0,14.1,'When I try to','remove it myself'],
+[14.25,17.8,'it sometimes feels like it just','goes deeper'],
+[18.25,20.1,'So I came here to','have it removed'],
+[20.5,22.6,'Do you feel any','pain?'],
+[23.25,25.8,'Do you feel any','inflammation?'],
+[26.25,30.0,'Or does it feel normal and just','need cleaning?'],
+[30.75,33.1,"During the day, I don't feel",'any pain'],
+[33.5,36.2,'But when you massage it, I feel some','<span class=gold>tension</span>'],
+[36.75,40.15,"Okay, let's do the",'<span class=gold>ear candle<br>treatment</span>'],
+[40.25,41.87,'Okay,',"let's go!"],
+];
+const VEND=41.87, TOTAL=45.87;
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+function pop(t,t0,t1,d=0.22){ // returns [opacity, scale]
+  if(t<t0||t>t1) return null;
+  const a=cl((t-t0)/d,0,1), b=cl((t1-t)/0.15,0,1);
+  const e=1-Math.pow(1-a,3); const s=0.8+0.2*e+ (a<1?Math.sin(a*Math.PI)*0.08:0);
+  return [Math.min(e*1.2,1)*b, s];
+}
+
+function easeBack(x){const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}
+function words(html,t,t0,delay,stagger,big){
+  // split on spaces/br while keeping spans
+  const toks=html.replace(/<span class=gold>/g,'§').replace(/<\/span>/g,'¤').replace(/<br>/g,' \n ').split(' ');
+  let out='',i=0,cls='';
+  for(const tk of toks){
+    if(tk==='\n'){out+='<br>';continue;}
+    if(!tk) continue;
+    let w=tk;
+    if(w.startsWith('§')){cls='gold';w=w.slice(1);}
+    let close=false; if(w.endsWith('¤')){close=true;w=w.slice(0,-1);}
+    const lt=t-t0-delay-i*stagger, a=cl(lt/(big?0.32:0.26),0,1);
+    const e=big?easeBack(a):1-Math.pow(1-a,3);
+    const ty=(1-(big?a:e))*(big?60:28), sc=big?(0.55+0.45*e):1, rot=big?(1-a)*-6:0;
+    out+=`<span class="w ${cls}" style="opacity:${cl(a*1.6,0,1)};transform:translateY(${ty}px) scale(${sc}) rotate(${rot}deg)">${w}</span>`+' ';
+    if(close) cls='';
+    i++;
+  }
+  return [out,i];
+}
+function capHTML(t,t0,t1,s,b,extra=''){
+  if(t<t0||t>t1) return '';
+  const out=cl((t1-t)/0.18,0,1);
+  const [sh,n]=words(s,t,t0,0,0.06,false);
+  const [bh]=words(b,t,t0,Math.min(n*0.06,0.3)+0.05,0.09,true);
+  return `<div class="abs cap" style="opacity:${out};transform:translateY(${(1-out)*-20}px)"><div class="sm">${sh}</div><div class="bg">${bh}</div>${extra}</div>`;
+}
+function el(html,style){return `<div class="abs" style="${style}">${html}</div>`}
+function card(t,t0,t1,x,y,rot,inner,bgc,label,col='#2a1d15'){
+  const p=pop(t,t0,t1,0.3); if(!p) return '';
+  return `<div class="abs card" style="left:${x}px;top:${y}px;background:${bgc};color:${col};opacity:${p[0]};transform:rotate(${rot}deg) scale(${p[1]})">${inner}<div class="pill">${label}</div></div>`;
+}
+function render(t){
+  let h='';
+  if(t<VEND){
+    h+='<div class="abs scrim"></div>';
+    // chip
+    const c=pop(t,0.2,VEND,0.3); if(c) h+=`<div class="abs chip" style="opacity:${c[0]}">BodyShape Wellness · Consultation</div>`;
+    // cards
+    h+=card(t,0.3,4.0,150,430,-6,`<img src="logo.png" style="width:210px;height:210px;border-radius:50%">`,'#2a1d15','Welcome');
+    h+=card(t,5.3,11.7,610,430,6,`<img src="card_ear.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:25px">`,'#f2dcbc','Ear check');
+    // consultation questions
+    const qs=[[20.5,'Pain?'],[23.25,'Inflammation?'],[26.25,'Just cleaning?']];
+    const hd=pop(t,20.4,30.1,0.25); if(hd) h+=`<div class="abs chip" style="top:345px;opacity:${hd[0]};background:#f2cf9c;color:#2a1d15">Consultation check</div>`;
+    qs.forEach(([t0,txt],k)=>{const p=pop(t,t0,30.1,0.3); if(p) h+=`<div class="abs q" style="left:${90+k*50}px;top:${440+k*100}px;opacity:${p[0]};transform:rotate(${k%2?3:-3}deg) scale(${p[1]})"><i></i>${txt}</div>`});
+    // treatment cards
+    const ln=pop(t,37.3,VEND,0.4);
+    if(ln) h+=`<svg class="abs" style="left:0;top:0;opacity:${ln[0]}" width="1080" height="1000"><path d="M420 640 Q540 760 660 600" stroke="#f2cf9c" stroke-width="5" fill="none" stroke-dasharray="600" stroke-dashoffset="${600*(1-cl((t-37.3)/0.6,0,1))}"/><circle cx="660" cy="600" r="11" fill="#f2cf9c"/></svg>`;
+    h+=card(t,36.8,VEND,130,400,-6,`<img src="card_treat.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:25px">`,'#f2cf9c','Ear candle');
+    h+=card(t,37.6,VEND,640,330,6,`<div style="font-family:'Cormorant Garamond';font-weight:600;font-size:140px;line-height:1;color:#f6efe6">€35</div>`,'#2a1d15','Only');
+    // caption
+    for(const [t0,t1,s,b] of CAPS){h+=capHTML(t,t0,t1,s,b);}
+  } else {
+    const a=cl((t-VEND)/0.35,0,1);
+    h+=`<div class="abs" id="end" style="opacity:${a}"></div>`;
+    const c=pop(t,VEND+0.2,TOTAL+1,0.3); if(c) h+=`<div class="abs chip" style="opacity:${c[0]}">BodyShape Wellness</div>`;h+=`<img class="abs" src="logo.png" style="left:902px;top:104px;width:128px;height:128px;border-radius:50%;filter:brightness(1.35);opacity:${a}">`;
+    h+=card(t,VEND+0.35,TOTAL+1,130,420,-6,`<img src="card_treat.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:25px">`,'#f2cf9c','Ear candle');
+    h+=card(t,VEND+0.6,TOTAL+1,640,350,6,`<div style="font-family:'Cormorant Garamond';font-weight:600;font-size:140px;line-height:1;color:#f6efe6">€35</div>`,'#2a1d15','Only');
+    {const fl=0.75+0.15*Math.sin(t*23)+0.1*Math.sin(t*37+1);h+=`<div class="abs" style="left:640px;top:560px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(255,206,140,.38),rgba(255,170,80,0) 65%);opacity:${fl*a}"></div>`;}h+=`<div class="abs endscrim" style="opacity:${a}"></div>`;{let c=capHTML(t,VEND+0.9,TOTAL+1,'Your moment of calm awaits','<span class=gold>Book now</span>');const u=cl((t-VEND-1.6)/0.4,0,1);c=c.replace('class="abs cap" style="','class="abs cap" style="bottom:560px;').replace(/<\/div><\/div>$/,`</div><div class="sm" style="font-size:44px;margin-top:14px;opacity:${u};transform:translateY(${(1-u)*20}px)">bodyshapewellness.com/reservations</div></div>`);h+=c;}
+    const d=pop(t,VEND+1.2,TOTAL+1,0.4); if(d) h+=`<div class="abs disc" style="opacity:${d[0]}">Ear candling is a relaxation treatment, not a medical one. It is not proven to remove earwax and never replaces professional ear care.</div>`;
+  }
+  document.getElementById('root').innerHTML=h;
+}
+window.render=render;
+</script></body></html>

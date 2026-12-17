@@ -1,0 +1,164 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:Poppins,sans-serif}
+#root{position:relative;width:1080px;height:1920px}
+.abs{position:absolute}
+.scrim{left:0;right:0;top:1130px;height:420px;background:linear-gradient(180deg,rgba(18,12,9,0),rgba(18,12,9,.32) 35%,rgba(18,12,9,.38) 70%,rgba(18,12,9,0))}
+.cap{left:60px;right:60px;bottom:460px;text-align:center;transform-origin:50% 100%}
+.sm{font-family:'Cormorant Garamond';font-weight:600;font-size:62px;line-height:1.05;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.55)}
+.bg{font-weight:800;font-size:96px;line-height:.98;letter-spacing:-1px;text-transform:uppercase;color:#f6f0e8;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.gold{background:linear-gradient(100deg,#e7b065 0%,#f3cf8e calc(var(--sh)*1% - 10%),#fff3d6 calc(var(--sh)*1%),#f3cf8e calc(var(--sh)*1% + 10%),#e7b065 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(242,180,90,.45))}
+.slam{left:0;right:0;text-align:center;font-weight:900;color:#fff;letter-spacing:6px}
+.slam small{display:block;font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-size:54px;letter-spacing:1px;color:#f2cf9c;margin-top:4px}
+.spk{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;background:radial-gradient(circle,#fff 0 8%,rgba(255,236,200,.9) 9%,rgba(255,220,160,0) 60%);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.w{display:inline-block;white-space:pre}
+.chip{left:50%;top:250px;transform:translateX(-50%);background:rgba(24,17,13,.88);color:#f2cf9c;font-weight:700;font-size:30px;padding:14px 30px;border-radius:40px;white-space:nowrap;border:1px solid rgba(242,207,156,.35)}
+.card{width:300px;height:300px;border-radius:34px;border:9px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:50% 50%}
+.pill{position:absolute;z-index:2;left:50%;bottom:-30px;transform:translateX(-50%);background:#fff;color:#2a1d15;font-weight:700;font-size:27px;padding:8px 22px;border-radius:30px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.q{background:#fff;color:#2a1d15;font-weight:700;font-size:36px;padding:13px 30px;border-radius:50px;box-shadow:0 10px 26px rgba(0,0,0,.35);display:flex;align-items:center;gap:16px;white-space:nowrap}
+.q i{width:18px;height:18px;border-radius:50%;background:#c9995f;display:inline-block}
+#end{left:0;top:0;width:1080px;height:1920px;background:url(end_candle.svg) 0 0/1080px 1920px no-repeat,url(end_photo.jpg) center/cover #1c1411}
+.endscrim{left:0;right:0;top:980px;height:760px;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(20,14,11,.85),rgba(20,14,11,0))}
+.disc{left:110px;right:110px;top:1540px;text-align:center;font-size:23px;line-height:1.45;color:#cbbcad;font-style:italic}
+</style><script src="logo_tree.js"></script><script src="logo.js"></script></head><body><div id="root"></div>
+<script>const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+function pop(t,t0,t1,d=0.22){ // returns [opacity, scale]
+  if(t<t0||t>t1) return null;
+  const a=cl((t-t0)/d,0,1), b=cl((t1-t)/0.15,0,1);
+  const e=1-Math.pow(1-a,3); const s=0.8+0.2*e+ (a<1?Math.sin(a*Math.PI)*0.08:0);
+  return [Math.min(e*1.2,1)*b, s];
+}
+
+function easeBack(x){const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}
+function words(html,t,t0,delay,stagger,big){
+  // split on spaces/br while keeping spans
+  const toks=html.replace(/<span class=gold>/g,'§').replace(/<\/span>/g,'¤').replace(/<br>/g,' \n ').split(' ');
+  let out='',i=0,cls='';
+  for(const tk of toks){
+    if(tk==='\n'){out+='<br>';continue;}
+    if(!tk) continue;
+    let w=tk;
+    if(w.startsWith('§')){cls='gold';w=w.slice(1);}
+    let close=false; if(w.endsWith('¤')){close=true;w=w.slice(0,-1);}
+    const lt=t-t0-delay-i*stagger, a=cl(lt/(big?0.32:0.26),0,1);
+    const e=big?easeBack(a):1-Math.pow(1-a,3);
+    const ty=(1-(big?a:e))*(big?60:28), sc=big?(0.55+0.45*e):1, rot=big?(1-a)*-6:0;
+    out+=`<span class="w ${cls}" style="opacity:${cl(a*1.6,0,1)};transform:translateY(${ty}px) scale(${sc}) rotate(${rot}deg)">${w}</span>`+' ';
+    if(close) cls='';
+    i++;
+  }
+  return [out,i];
+}
+function capHTML(t,t0,t1,s,b,extra=''){
+  if(t<t0||t>t1) return '';
+  window._act.push(t0+'|'+b);
+  const out=cl((t1-t)/0.18,0,1);
+  const [sh,n]=words(s,t,t0,0,0.06,false);
+  const [bh]=words(b,t,t0,Math.min(n*0.06,0.3)+0.05,0.09,true);
+  return `<div class="abs cap" style="opacity:${out};transform:translateY(${(1-out)*-20}px)"><div class="sm">${sh}</div><div class="bg">${bh}</div>${extra}</div>`;
+}
+function el(html,style){return `<div class="abs" style="${style}">${html}</div>`}
+function card(t,t0,t1,x,y,rot,inner,bgc,label,col='#2a1d15'){
+  const p=pop(t,t0,t1,0.3); if(!p) return '';
+  return `<div class="abs card" style="left:${x}px;top:${y}px;background:${bgc};color:${col};opacity:${p[0]};transform:rotate(${rot}deg) scale(${p[1]})">${inner}<div class="pill">${label}</div></div>`;
+}
+
+const IMG=f=>`<img src="${f}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:25px">`;
+function logo(){return `<div class="abs" style="left:896px;top:98px;width:140px;height:140px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5)) drop-shadow(0 0 2px rgba(0,0,0,.4))">${logoSVG('#F7F1E6','lg')}</div>`;}
+function chip(t,t0,t1,txt,top=250,alt=false){const c=pop(t,t0,t1,0.3); if(!c) return ''; return `<div class="abs chip" style="top:${top}px;opacity:${c[0]};${alt?'background:#f2cf9c;color:#2a1d15':''}">${txt}</div>`;}
+function setBottom(html,b){return html.replace('class="abs cap" style="','class="abs cap" style="bottom:'+b+'px;');}
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+
+
+
+const G=t=>'<span class=gold>'+t+'</span>';
+const CAPS=[
+[0.00,2.90,"Amanda, why did you","choose"],
+[2.94,4.95,"",G('BodyShape<br>Wellness?')],
+[5.34,8.30,"At first I came to","BodyShape Wellness"],
+[8.32,10.62,"because","Michelle explained"],
+[10.64,12.95,"that she is a",G('holistic therapist')],
+[13.52,15.15,"So her massage is","not only"],
+[15.18,16.38,"focused on","the body"],
+[16.40,19.70,"but also in other areas,","like"],
+[19.72,20.80,"our",G('emotions')],
+[20.82,22.04,"our",G('thoughts')],
+[22.06,23.20,"our",G('routine')],
+[23.22,24.10,"our",G('habits')],
+[24.12,26.68,"So I came here","expecting"],
+[26.70,30.22,"a more",G('complete attention')],
+[30.24,31.92,"and this","happened"],
+[31.94,34.48,"I was actually really","surprised"],
+[34.50,36.42,"by her",G('knowledge')],
+[36.44,38.58,"and what she can share","to help us"],
+[38.60,40.90,"to live a",G('better life')],
+[41.04,43.54,"Sometimes one meeting","with Michelle"],
+[43.56,45.30,"already",G('changes our life')],
+[45.32,48.12,"because the advice","she gives"],
+[48.14,49.44,"is really",G('meaningful')],
+[49.46,51.90,"and it's","practical"],
+[52.18,54.82,"Sometimes we are not used","to listen"],
+[54.84,56.06,"to","ourselves"],
+[56.08,58.48,"and pay attention to what's","making us"],
+[58.50,61.66,"feel this certain","kind of"],
+[61.68,63.30,"",G('pain')],
+[63.32,66.28,"or this certain kind of","problem"],
+[66.30,69.90,"like a",G('sleeping problem')],
+[70.20,72.44,"So when I came here,","I got a"],
+[72.46,74.10,"",G('one-hour massage')],
+[74.12,76.14,"and I was really","surprised"],
+[76.16,78.40,"because it's","really different"],
+[78.42,80.60,"from the usual","massage experience"],
+[80.66,82.48,"It's kind of a",G('scan')],
+[82.50,84.46,"She scans","your body"],
+[84.48,86.96,"and she gives you",G('feedback')],
+[86.98,88.60,"on what you should","improve"],
+[88.62,90.40,"in your",G('habits')]];
+const SYM=[[19.72,'Emotions'],[20.82,'Thoughts'],[22.06,'Routine'],[23.22,'Habits']];
+const ICO={
+ scan:'<circle cx="32" cy="18" r="7" fill="none" stroke="#c9995f" stroke-width="3.5"/><path d="M20 54V36a12 12 0 0124 0v18" fill="none" stroke="#c9995f" stroke-width="3.5" stroke-linecap="round"/><path d="M6 30h52" stroke="#c9995f" stroke-width="3" stroke-dasharray="4 4"/>',
+ chat:'<path d="M12 14h40a4 4 0 014 4v22a4 4 0 01-4 4H28l-10 8v-8h-6a4 4 0 01-4-4V18a4 4 0 014-4z" fill="none" stroke="#c9995f" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 26h24M20 33h16" stroke="#c9995f" stroke-width="3.5" stroke-linecap="round"/>',
+ leaf:'<path d="M48 10C30 12 18 26 16 46l-4 8M16 46c14 0 26-8 30-20M22 38h14M28 28h14" fill="none" stroke="#c9995f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'};
+const BEN=[[80.66,'scan','Body scan'],[84.48,'chat','Feedback'],[86.98,'leaf','Better habits']];
+const VEND=90.5, TOTAL=95.0;
+function render(T){window._act=[];
+ const R=document.getElementById('root'); R.style.setProperty('--sh',(((T*55)%160)-30).toFixed(1));
+ let h='';
+ if(T<VEND){
+  h+='<div class="abs" style="left:0;right:0;top:1160px;height:420px;background:linear-gradient(180deg,rgba(18,12,9,0),rgba(18,12,9,.84) 22%,rgba(18,12,9,.86) 80%,rgba(18,12,9,0))"></div>';
+ }
+ h+=logo();
+ if(T<2.8){const lt=T, a=cl(lt/0.3,0,1),o=cl((2.8-lt)/0.4,0,1),e=1-Math.pow(1-a,4);
+  h+=`<div class="abs slam" style="top:640px;white-space:nowrap;opacity:${Math.min(a*1.5,1)*o};transform:scale(${2.2-1.2*e});letter-spacing:${6+40*(1-e)}px;font-size:104px;text-shadow:0 0 30px rgba(242,190,110,.6),0 10px 30px rgba(0,0,0,.55)">WHY I CHOSE<br><span class=gold>BODYSHAPE</span><small style="opacity:${cl((lt-0.3)/0.3,0,1)}">Amanda's story</small></div>`;}
+ if(T<VEND){
+  h+=chip(T,2.8,VEND,'Client Story · Holistic Therapy',150);
+  const nt=pop(T,5.3,12.9,0.35);
+  if(nt) h+=`<div class="abs" style="left:60px;top:1010px;opacity:${nt[0]};transform:translateX(${(1-nt[0])*-60}px)"><div style="background:rgba(24,17,13,.88);border-left:6px solid #e2b06c;padding:16px 28px 14px;border-radius:6px"><div style="font-weight:700;font-size:40px;color:#fff;letter-spacing:.5px">Amanda</div><div style="font-size:24px;color:#f2cf9c;letter-spacing:3px;margin-top:2px">BODYSHAPE CLIENT</div></div></div>`;
+  if(T>16.3&&T<24.1){const p=pop(T,16.4,24.1,0.3); if(p) h+=`<div class="abs chip" style="top:700px;left:50%;opacity:${p[0]};background:#f2cf9c;color:#2a1d15">More than a massage</div>`;}
+  SYM.forEach(([t0,txt],k)=>{const p=pop(T,t0,24.1,0.28); if(p) h+=`<div class="abs q" style="left:${k%2?590:110}px;top:${800+Math.floor(k/2)*110}px;opacity:${p[0]};transform:rotate(${k%2?3:-3}deg) scale(${p[1]})"><i></i>${txt}</div>`});
+  if(T>31.8&&T<40.9){const p=pop(T,31.9,40.9,0.3); if(p) h+=`<div class="abs chip" style="top:760px;left:50%;opacity:${p[0]};background:#f2cf9c;color:#2a1d15">A holistic approach</div>`;}
+  if(T>66.2&&T<69.9){const p=pop(T,66.3,69.9,0.3); if(p) h+=`<div class="abs q" style="left:50%;top:860px;opacity:${p[0]};transform:translateX(-50%) rotate(-2deg) scale(${p[1]})"><i style="background:#7c8fb8"></i>Sleep problems</div>`;}
+  if(T>80.5){const p=pop(T,80.6,VEND,0.3); if(p) h+=`<div class="abs chip" style="top:700px;left:50%;opacity:${p[0]};background:#f2cf9c;color:#2a1d15">What makes it different</div>`;}
+  BEN.forEach(([t0,ic,lab],k)=>{const p=pop(T,t0,VEND,0.32); if(p) h+=`<div class="abs card" style="left:${85+k*315}px;top:800px;width:260px;height:210px;background:#fbf5ec;opacity:${p[0]};transform:rotate(${[-4,3,-3][k]}deg) scale(${p[1]})"><svg width="90" height="90" viewBox="0 0 64 64">${ICO[ic]}</svg><div class="pill" style="font-size:24px">${lab}</div></div>`});
+  for(const [a,b,x,y] of CAPS) h+=capHTML(T,a,b,x,y);
+ } else { h+=booking(T-VEND,[cl((T-VEND)/0.4,0,1),1]); }
+ h+=`<div class="abs" style="left:0;top:0;height:7px;width:${(T/TOTAL*1080).toFixed(1)}px;background:linear-gradient(90deg,#c9995f,#f6dcab);box-shadow:0 0 12px rgba(242,207,156,.8)"></div>`;
+ R.innerHTML=h;
+}
+function booking(t,p){
+ const u=cl((t-0.5)/0.4,0,1), d=cl((t-1.0)/0.4,0,1);
+ return `<div class="abs" style="left:0;right:0;top:0;height:1920px;background:rgba(18,12,9,.74);opacity:${p[0]}"></div>
+ <div class="abs" style="left:390px;top:430px;width:300px;height:300px;opacity:${cl(t/0.5,0,1)}">${logoSVG('#F7F1E6','bk')}</div>
+ <div class="abs" style="left:0;right:0;top:820px;text-align:center;opacity:${p[0]}">
+  <div class="sm" style="font-size:56px">Care for body &amp; mind</div>
+  <div class="bg"><span class="gold">Book now</span></div>
+  <div style="display:inline-block;margin-top:22px;background:#fbf5ec;color:#2a1d15;font-weight:700;font-size:38px;padding:16px 40px;border-radius:60px;box-shadow:0 12px 30px rgba(0,0,0,.4);opacity:${u};transform:translateY(${(1-u)*24}px)">bodyshapewellness.com</div>
+  <div style="margin-top:26px;font-size:30px;color:#eadbc6;letter-spacing:1px;opacity:${d}">+356 9901 5222 &nbsp;·&nbsp; Sliema, Malta</div>
+  <div style="margin:30px auto 0;width:840px;font-size:21px;line-height:1.45;color:#bfae9b;font-style:italic;opacity:${d}">Individual experience. Results vary from person to person. Our wellness treatments do not replace medical care.</div>
+ </div>`;
+}
+window.render=render;
+window.events=function(){return [];};
+</script></body></html>

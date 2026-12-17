@@ -1,0 +1,10 @@
+# Rendered videos are large (many over GitHub's 100 MB limit), kept locally only
+deliverables/videos/
+*.mp4
+*.mov
+# Build output / caches
+__pycache__/
+frames*/
+node_modules/
+.env
+*.log

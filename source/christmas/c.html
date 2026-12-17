@@ -1,0 +1,99 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600&family=Cormorant+Garamond:wght@600;700&display=block" rel="stylesheet">
+<script src="logo_tree.js"></script><script src="logo.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{overflow:hidden;font-family:Poppins,sans-serif;color:#efe5d3}
+#c{position:relative;overflow:hidden;background:radial-gradient(ellipse 85% 60% at 50% 45%,#3a2a1f,#22170f 60%,#140d08)}
+.abs{position:absolute}
+.gold{background:linear-gradient(110deg,#a77a3c,#f2dcaa 30%,#c79a55 50%,#f7e6bd 70%,#a87b3f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.goldbg{background:linear-gradient(110deg,#a77a3c,#f2dcaa 30%,#c79a55 50%,#f7e6bd 70%,#a87b3f)}
+.col{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.kick{font-size:22px;letter-spacing:9px;font-weight:500;color:#d9bd8a}
+.script{font-family:'Pinyon Script';line-height:1;padding:0 30px 20px}
+.serif{font-family:'Playfair Display';font-weight:400;line-height:1.02;color:#f4ecdf}
+.body{font-weight:300;color:#cdbda8;line-height:1.55}
+.rule{display:flex;align-items:center;gap:16px}
+.rule i{display:block;width:110px;height:1.5px}
+.rule em{display:block;width:11px;height:11px;transform:rotate(45deg)}
+.btn{border:1.6px solid #d2b071;color:#f2dcaa;font-weight:500;letter-spacing:5px;border-radius:60px}
+.btnf{color:#2a1d15;font-weight:600;letter-spacing:4px;border-radius:60px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.chip{border:1.4px solid rgba(210,176,113,.75);border-radius:50px;color:#f2e6cf;font-weight:400;letter-spacing:1px;white-space:nowrap;background:rgba(30,20,14,.55)}
+.frame{position:absolute;border:1.5px solid rgba(210,176,113,.55);pointer-events:none}
+.frame2{position:absolute;border:.8px solid rgba(210,176,113,.3);pointer-events:none}
+</style></head><body><div id="c"></div>
+<script>
+const q=new URLSearchParams(location.search), id=q.get('id')||'gift', fmt=q.get('fmt')||'post';
+const W=1080, H=fmt==='story'?1920:1350, S=fmt==='story';
+const c=document.getElementById('c'); c.style.width=W+'px'; c.style.height=H+'px'; document.body.style.width=W+'px';document.body.style.height=H+'px';
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+let h='';
+// bokeh lights
+for(let i=0;i<34;i++){const x=rnd(i)*W,y=rnd(i+50)*H,r=8+rnd(i+90)*46,o=.05+rnd(i+130)*.16;
+ h+=`<div class="abs" style="left:${x-r}px;top:${y-r}px;width:${2*r}px;height:${2*r}px;border-radius:50%;background:radial-gradient(circle,rgba(246,214,150,${o*1.6}),rgba(246,214,150,${o}) 45%,rgba(246,214,150,0) 72%);filter:blur(${1+rnd(i+7)*4}px)"></div>`;}
+// snowflakes
+const flake=(x,y,s,o,rot)=>`<svg class="abs" style="left:${x}px;top:${y}px;opacity:${o};transform:rotate(${rot}deg)" width="${s}" height="${s}" viewBox="-50 -50 100 100"><g stroke="#e8cf99" stroke-width="3.2" stroke-linecap="round" fill="none">${[0,60,120].map(a=>`<g transform="rotate(${a})"><path d="M0-46V46M0-30l-10-10M0-30l10-10M0 30l-10 10M0 30l10 10"/></g>`).join('')}</g><circle r="5" fill="#e8cf99"/></svg>`;
+for(let i=0;i<18;i++){const x=rnd(i+300)*W,y=rnd(i+400)*H; if(Math.abs(x-W/2)<300&&y>H*.2&&y<H*.85) continue; h+=flake(x,y,14+rnd(i+500)*26,.25+rnd(i+600)*.45,rnd(i)*60);}
+// pine sprigs in top corners (gold line art) + ornaments
+function sprig(x,y,len,ang,flip){let p='';const n=13;
+ for(let i=1;i<n;i++){const t=i/n*len, l=34*(1-i/n*.55);
+  p+=`<path d="M${t} 0 l${-l*.55} ${-l}"/><path d="M${t} 0 l${-l*.55} ${l}"/>`;}
+ return `<svg class="abs" style="left:${x}px;top:${y}px;overflow:visible" width="1" height="1"><g transform="rotate(${ang}) scale(1,${flip?-1:1})" stroke="#c9a463" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".9"><path d="M0 0H${len}" stroke-width="3.2"/>${p}</g></svg>`;}
+function ornament(x,len,r,col){return `<div class="abs" style="left:${x}px;top:0;width:2px;height:${len}px;background:linear-gradient(#c9a463,#e8cf99)"></div>
+ <div class="abs" style="left:${x-9}px;top:${len-4}px;width:20px;height:13px;border-radius:3px;background:linear-gradient(#e8cf99,#a77a3c)"></div>
+ <div class="abs" style="left:${x+1-r}px;top:${len+6}px;width:${2*r}px;height:${2*r}px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff4dc,${col} 30%,#5a3d1c 100%);box-shadow:0 12px 30px rgba(0,0,0,.45)"></div>`;}
+h+=sprig(-30,40,330,18,false)+sprig(-20,120,260,38,true)+sprig(W+30,40,330,162,true)+sprig(W+20,120,260,142,false);
+h+=ornament(150,S?250:150,30,'#d6aa62')+ornament(920,S?190:110,24,'#8e2f2a')+ornament(1000,S?300:190,18,'#d6aa62');
+// frames
+h+=`<div class="frame" style="inset:28px"></div><div class="frame2" style="inset:38px"></div>`;
+const logo=(y,s)=>`<div class="abs" style="left:${(W-s)/2}px;top:${y}px;width:${s}px;height:${s}px">${logoSVG('#E6CF9F','lg'+y)}</div>`;
+const rule=`<div class="rule"><i class="goldbg"></i><em class="goldbg"></em><i class="goldbg"></i></div>`;
+const top0=S?200:110;
+h+=logo(top0, S?150:118);
+h+=`<div class="col" style="top:${top0+(S?172:136)}px"><div class="kick" style="font-size:${S?22:19}px">BODYSHAPE WELLNESS · SLIEMA</div></div>`;
+const Y=S?650:330;
+if(id==='gift'){
+ h+=`<div class="col" style="top:${Y-(S?40:30)}px">
+  <div class="kick">THIS CHRISTMAS</div>
+  <div class="script gold" style="font-size:${S?190:150}px;margin-top:10px">Give the gift</div>
+  <div class="serif" style="font-size:${S?120:96}px;margin-top:-30px">of Calm</div>
+  <div style="margin-top:${S?60:40}px;transform:rotate(-4deg);box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 60px rgba(230,190,120,.22);border:2px solid #c9a463"><img src="voucher_front.png" style="display:block;width:${S?820:640}px"></div>
+  <div style="margin-top:${S?70:36}px" class="serif"><span style="font-size:${S?40:34}px;font-style:italic;color:#e9dcc6">€25 Gift Voucher</span></div>
+  <div class="body" style="font-size:${S?27:23}px;margin-top:10px">Redeemable against any treatment</div>
+  <div class="btnf goldbg" style="margin-top:${S?60:28}px;font-size:${S?26:22}px;padding:${S?'22px 54px':'18px 46px'}">ORDER YOURS TODAY</div>
+  <div class="body" style="font-size:${S?24:20}px;margin-top:${S?26:18}px;letter-spacing:2px;color:#d9c7a8">DM us · +356 9901 5222</div>
+ </div>`;}
+if(id==='treat'){
+ const T=['Holistic Massage','Signature Detox','Ear Candle Treatment','Cavitation'];
+ h+=`<div class="col" style="top:${Y+(S?40:20)}px">
+  <div class="kick">CHRISTMAS SELF-CARE</div>
+  <div class="script gold" style="font-size:${S?180:150}px;margin-top:14px">Treat yourself</div>
+  <div class="serif" style="font-size:${S?84:70}px;margin-top:-20px">to a moment of calm</div>
+  <div style="margin-top:${S?44:34}px">${rule}</div>
+  <div class="body" style="font-size:${S?30:25}px;margin-top:${S?44:30}px;width:${S?820:760}px">The busiest season of the year deserves a pause. Relax, restore and arrive at Christmas feeling lighter.</div>
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:18px;width:${S?860:820}px;margin-top:${S?64:44}px">${T.map(t=>`<div class="chip" style="font-size:${S?28:24}px;padding:${S?'16px 34px':'14px 30px'}">${t}</div>`).join('')}</div>
+  <div class="btn" style="margin-top:${S?80:54}px;font-size:${S?25:21}px;padding:${S?'22px 52px':'18px 44px'}">BOOK · BODYSHAPEWELLNESS.COM</div>
+ </div>`;}
+if(id==='last'){
+ h+=`<div class="col" style="top:${Y+(S?60:30)}px">
+  <div class="kick">STILL LOOKING FOR A GIFT?</div>
+  <div class="serif" style="font-size:${S?118:100}px;margin-top:${S?40:30}px">Last-minute</div>
+  <div class="script gold" style="font-size:${S?200:165}px;margin-top:-6px">gift idea</div>
+  <div style="margin-top:${S?20:6}px">${rule}</div>
+  <div class="body" style="font-size:${S?31:26}px;margin-top:${S?50:34}px;width:${S?820:780}px">For the one who has everything: time to relax. Give a BodyShape Wellness gift voucher, ready when you are.</div>
+  <div style="display:flex;align-items:baseline;gap:20px;margin-top:${S?60:40}px"><span class="serif gold" style="font-size:${S?150:124}px;font-weight:600">€25</span><span class="kick" style="font-size:${S?24:20}px;color:#efe5d3">GIFT VOUCHER</span></div>
+  <div class="btnf goldbg" style="margin-top:${S?50:28}px;font-size:${S?26:22}px;padding:${S?'22px 54px':'18px 46px'}">SEND US A DM</div>
+  <div class="body" style="font-size:${S?24:20}px;margin-top:${S?26:18}px;letter-spacing:2px;color:#d9c7a8">or call +356 9901 5222</div>
+ </div>`;}
+if(id==='merry'){
+ h+=`<div class="col" style="top:${Y+(S?100:60)}px">
+  <div class="script gold" style="font-size:${S?250:205}px">Merry</div>
+  <div class="serif" style="font-size:${S?130:108}px;margin-top:-50px;letter-spacing:4px">CHRISTMAS</div>
+  <div style="margin-top:${S?50:36}px">${rule}</div>
+  <div class="body" style="font-size:${S?32:27}px;margin-top:${S?50:36}px;width:${S?800:760}px">Thank you for trusting us with your wellbeing this year. Wishing you a calm, joyful season and a healthy new year.</div>
+  <div class="serif" style="font-size:${S?38:32}px;font-style:italic;color:#e3c68e;margin-top:${S?50:36}px">With love, the BodyShape Wellness team</div>
+ </div>`;}
+// footer
+if(id!=='gift') h+=`<div class="col" style="top:${H-(S?150:100)}px"><div class="kick" style="font-size:${S?20:17}px;letter-spacing:6px;color:#bfa77f">BODYSHAPEWELLNESS.COM</div></div>`;
+c.innerHTML=h;
+</script></body></html>
