@@ -1,0 +1,74 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@300;400;500&family=Cormorant+Garamond:wght@700&display=block" rel="stylesheet">
+<script src="logo_tree.js"></script><script src="logo.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#241811}
+.c{position:relative;width:1080px;height:1920px;overflow:hidden}
+.abs{position:absolute}
+.ph{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat}
+.pf{font-family:'Playfair Display',serif;font-weight:400;line-height:.92;letter-spacing:-2px}
+.it{font-style:italic}
+.cream{color:#F3EADB}
+.gold{background:linear-gradient(100deg,#b8894a,#f1d9a4 45%,#c79a5a 75%,#e9cf98);-webkit-background-clip:text;color:transparent}
+.lab{font-family:Poppins;font-weight:500;letter-spacing:9px;font-size:24px}
+.logo{position:absolute;width:118px;height:118px}
+.grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+</style></head><body><div class="c" id="c"></div>
+<script>
+const q=new URLSearchParams(location.search),t=q.get('t')||'amanda';
+const c=document.getElementById('c');
+const LOGO=(x,y,s,col)=>`<div class="logo" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px">${logoSVG(col,'L'+x)}</div>`;
+const quote=(x,y,s,col)=>`<svg class="abs" style="left:${x}px;top:${y}px" width="${s}" height="${s*0.62}" viewBox="0 0 160 100"><g fill="${col}">
+<path d="M58 4C30 12 10 34 10 62c0 20 12 34 28 34 15 0 26-11 26-25 0-14-10-24-23-24-4 0-7 1-9 2 3-16 15-29 31-36z"/>
+<path d="M140 4c-28 8-48 30-48 58 0 20 12 34 28 34 15 0 26-11 26-25 0-14-10-24-23-24-4 0-7 1-9 2 3-16 15-29 31-36z"/></g></svg>`;
+let h='';
+if(t==='amanda'||t==='jules'){
+  const img=t==='amanda'?'amanda.jpg':'jules.jpg', name=t==='amanda'?'AMANDA’S STORY':'JULES’ STORY';
+  h+=`<div class="ph" style="background-image:url(${img});background-position:50% 30%;filter:sepia(.22) saturate(.92) contrast(1.03) brightness(.97)"></div>
+  <div class="ph" style="background:linear-gradient(180deg,rgba(36,24,17,.55) 0%,rgba(36,24,17,0) 22%,rgba(36,24,17,0) 46%,rgba(36,24,17,.78) 70%,#241811 92%)"></div>
+  <div class="ph" style="background:linear-gradient(90deg,rgba(36,24,17,.45),rgba(36,24,17,0) 55%)"></div>
+  <div class="grain"></div>
+  ${LOGO(880,262,110,'#F3EADB')}
+  ${quote(78,1000,150,'url(#g)')}
+  <svg width="0" height="0" class="abs"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#b8894a"/><stop offset=".5" stop-color="#ecd29b"/><stop offset="1" stop-color="#c39553"/></linearGradient></defs></svg>
+  <div class="abs pf cream" style="left:70px;top:1110px;font-size:236px">Client</div>
+  <div class="abs pf it cream" style="left:76px;top:1325px;font-size:236px">Stories</div>
+  <div class="abs" style="left:84px;top:1596px;width:70px;height:2px;background:#c9a36a"></div>
+  <div class="abs lab" style="left:178px;top:1580px;color:#e2c58e">${name}</div>`;
+}
+if(t==='michelle'){
+  h+=`<div class="ph" style="background:radial-gradient(ellipse at 50% 40%,#f7efe2,#eadcc6 80%)"></div><div class="grain" style="opacity:.12"></div>
+  <div class="abs" style="left:186px;top:300px;width:708px;height:930px;border-radius:50%;border:3px solid #6b4a33;padding:0"></div>
+  <div class="abs" style="left:200px;top:314px;width:680px;height:902px;border-radius:50%;overflow:hidden">
+    <div style="position:absolute;left:-385px;top:-360px;width:1450px;height:2578px;background:url(mich.jpg) center/cover;filter:sepia(.18) saturate(.95) contrast(1.03)"></div></div>
+  ${LOGO(482,1236,116,'#a57c4a')}
+  <div class="abs lab" style="left:0;width:1080px;text-align:center;top:1388px;color:#5a3d2a;font-size:30px;letter-spacing:14px">WITH</div>
+  <div class="abs" style="left:0;width:1080px;text-align:center;top:1418px;font-family:'Pinyon Script';font-size:230px;line-height:1.2;color:#4a2f20">Michelle</div>`;
+}
+if(t==='detox'){
+  h+=`<div class="ph" style="background:#241811"></div>
+  <div class="ph" style="background-image:url(mich.jpg);background-size:1080px 1920px;background-position:0 330px;filter:sepia(.35) saturate(.9) brightness(.78) contrast(1.06)"></div>
+  <div class="ph" style="background:linear-gradient(180deg,#241811 0%,#241811 17%,rgba(36,24,17,.82) 30%,rgba(36,24,17,.25) 48%,rgba(36,24,17,0) 62%,rgba(36,24,17,.55) 88%,#241811)"></div>
+  <div class="ph" style="background:radial-gradient(ellipse 60% 40% at 78% 30%,rgba(214,160,92,.22),rgba(0,0,0,0))"></div>
+  <div class="grain"></div>
+  <div class="abs lab" style="left:92px;top:300px;color:#e2c58e">OUR STAR TREATMENT</div>
+  <div class="abs pf cream" style="left:84px;top:360px;font-size:200px">Signature</div>
+  <div class="abs pf it gold" style="left:92px;top:545px;font-size:220px;padding-right:20px">Detox</div>
+  ${LOGO(880,262,110,'#F3EADB')}
+  <div class="abs lab" style="left:0;width:1080px;text-align:center;top:1590px;color:#F3EADB;font-size:22px">WITH MICHELLE SILVA</div>`;
+}
+if(t==='ear'){
+  h+=`<div class="ph" style="background:#241811"></div>
+  <div class="ph" style="background-image:url(candle.jpg);background-size:1080px 1920px;background-position:190px 260px;filter:sepia(.3) saturate(.85) brightness(.85) contrast(1.05)"></div>
+  <div class="ph" style="background:linear-gradient(90deg,#241811 0%,#241811 19%,rgba(36,24,17,.75) 36%,rgba(36,24,17,0) 60%)"></div>
+  <div class="ph" style="background:linear-gradient(180deg,#241811 0%,#241811 14%,rgba(36,24,17,.5) 22%,rgba(36,24,17,0) 34%,rgba(36,24,17,0) 70%,rgba(36,24,17,.7) 86%,#241811)"></div>
+  <div class="ph" style="background:radial-gradient(circle 380px at 790px 460px,rgba(255,170,80,.22),rgba(0,0,0,0))"></div>
+  <div class="grain"></div>
+  ${LOGO(84,262,110,'#F3EADB')}
+  <div class="abs lab" style="left:92px;top:1180px;color:#e2c58e">HOLISTIC TREATMENT</div>
+  <div class="abs pf cream" style="left:84px;top:1240px;font-size:230px">Ear</div>
+  <div class="abs pf it gold" style="left:88px;top:1440px;font-size:220px;padding-right:20px">Candle</div>`;
+}
+c.innerHTML=h;
+</script></body></html>
