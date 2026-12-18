@@ -1,0 +1,67 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;900&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=block" rel="stylesheet">
+<script src="logo_tree.js"></script><script src="logo.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Poppins}
+.abs{position:absolute}.c{left:0;right:0;text-align:center}
+.full{position:absolute;inset:0;overflow:hidden}
+.blur{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(26px) brightness(.34) sepia(.4)}
+.gold{background:linear-gradient(100deg,#e7b065,#f3cf8e 40%,#fff3d6 50%,#f3cf8e 60%,#e7b065);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6)) drop-shadow(0 0 12px rgba(242,180,90,.4))}
+.serif{font-family:'Cormorant Garamond';font-weight:600}
+.pill{left:50%;transform:translateX(-50%);background:rgba(24,17,13,.88);color:#f2cf9c;font-weight:700;padding:16px 46px;border-radius:50px;white-space:nowrap;border:1.5px solid rgba(242,207,156,.45);letter-spacing:10px}
+.scrim{left:0;right:0;top:1320px;height:420px;background:linear-gradient(180deg,rgba(18,12,9,0),rgba(18,12,9,.45) 45%,rgba(18,12,9,.5) 65%,rgba(18,12,9,0))}
+.ph{border-radius:28px;border:6px solid #f3eadb;box-shadow:0 20px 50px rgba(0,0,0,.5);background-size:cover;background-position:center}
+.lab{background:#f3eadb;color:#2a1d15;font-weight:700;font-size:26px;letter-spacing:6px;padding:10px 26px;border-radius:30px;white-space:nowrap}
+</style></head><body><div id="r"></div>
+<script>
+const T=+new URLSearchParams(location.search).get('t')||0;
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)), e=x=>1-Math.pow(1-cl(x,0,1),3);
+const A=(t0,d=.45)=>e((T-t0)/d);
+const st=(t0,dy=40,d=.45)=>`opacity:${A(t0,d)};transform:translateY(${(1-A(t0,d))*dy}px)`;
+const pop=(t0)=>{const a=A(t0,.5);return `opacity:${a};transform:scale(${0.7+0.3*a+(a<1?Math.sin(a*Math.PI)*0.08:0)})`};
+const sec=(t0,t1,fi=.3,fo=.3)=>cl(Math.min((T-t0)/fi,(t1-T)/fo),0,1);
+let h='';
+// TITLE 0-2.5
+if(T<2.5){const o=cl((2.5-T)/.35,0,1);
+ h+=`<div class="full" style="opacity:${o};background:#1c1411"><div class="blur" style="background-image:url(before.jpg);transform:scale(${1.05+T*.02})"></div>
+ <div class="abs c" style="top:700px;${st(.1,20)};font-weight:600;font-size:28px;letter-spacing:12px;color:#d9b47a">BODYSHAPE WELLNESS</div>
+ <div class="abs c serif" style="top:745px;${st(.25)};font-style:italic;font-size:130px;color:#f6f0e8">Real</div>
+ <div class="abs c gold" style="top:900px;${pop(.55)};font-weight:900;font-size:170px;letter-spacing:4px;line-height:1">RESULTS</div>
+ <div class="abs c serif" style="top:1090px;${st(.9)};font-style:italic;font-size:64px;color:#f2cf9c">before &amp; after</div></div>`;}
+// BEFORE 2.5-12.9
+if(T>=2.5&&T<12.9){const o=sec(2.5,12.9);
+ h+=`<div class="abs pill" style="top:250px;font-size:40px;opacity:${o}">BEFORE</div>
+ <div class="abs scrim" style="opacity:${o}"></div>
+ <div class="abs c serif" style="top:1450px;font-size:64px;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.6);${st(2.8)};opacity:${o*A(2.8)}">Before her treatment plan</div>`;}
+// TRANSITION 12.9-14.4
+if(T>=12.75&&T<14.55){const o=cl(Math.min((T-12.75)/.15,(14.55-T)/.3),0,1);
+ h+=`<div class="full" style="opacity:${o};background:#1c1411"><div class="blur" style="background-image:url(after.jpg)"></div>
+ <div class="abs c serif" style="top:760px;${st(13.0)};font-style:italic;font-size:70px;color:#f2cf9c">and now…</div>
+ <div class="abs c gold" style="top:860px;${pop(13.25)};font-weight:900;font-size:200px;letter-spacing:6px;line-height:1">AFTER</div></div>`;
+ const f=cl(1-(T-12.9)/.25,0,1); if(T>=12.9) h+=`<div class="full" style="background:#fff3d6;opacity:${f*.85}"></div>`;}
+// AFTER 14.4-27.5
+if(T>=14.4&&T<27.5){const o=sec(14.4,27.5);
+ h+=`<div class="abs pill" style="top:250px;font-size:40px;opacity:${o}">AFTER</div>
+ <div class="abs scrim" style="opacity:${o}"></div>
+ <div class="abs c serif" style="top:1450px;font-size:64px;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.6);opacity:${o*A(14.7)}">A <span class="gold" style="font-style:italic">visible</span> difference</div>`;}
+// COMPARE 27.5-31
+if(T>=27.35&&T<31.15){const o=cl(Math.min((T-27.35)/.3,(31.15-T)/.3),0,1);
+ h+=`<div class="full" style="opacity:${o};background:#1c1411"><div class="blur" style="background-image:url(after.jpg)"></div>
+ <div class="abs c" style="top:430px;${st(27.5,20)};font-weight:600;font-size:28px;letter-spacing:12px;color:#d9b47a">SIDE BY SIDE</div>
+ <div class="abs c serif" style="top:475px;${st(27.6)};font-size:96px;color:#f6f0e8">The <i style="color:#f2cf9c">difference</i></div>
+ <div class="abs ph" style="left:56px;top:660px;width:470px;height:627px;background-image:url(before.jpg);${st(27.8,80,.6)}"></div>
+ <div class="abs ph" style="left:554px;top:660px;width:470px;height:627px;background-image:url(after.jpg);${st(28.1,80,.6)}"></div>
+ <div class="abs lab" style="left:291px;top:1318px;transform:translateX(-50%);opacity:${A(28.4)}">BEFORE</div>
+ <div class="abs lab" style="left:789px;top:1318px;transform:translateX(-50%);opacity:${A(28.6)}">AFTER</div></div>`;}
+// END 31-34.5
+if(T>=31.0){
+ h+=`<div class="full" style="background:#1c1411"><div class="blur" style="background-image:url(after.jpg);transform:scale(${1.05+(T-31)*.015})"></div>
+ <div class="abs" style="left:390px;top:560px;width:300px;height:300px;${pop(31.1)}">${logoSVG('#F2EBD9','E')}</div>
+ <div class="abs c serif" style="top:900px;${st(31.4)};font-size:70px;color:#f6f0e8">Real care, real results</div>
+ <div class="abs c gold" style="top:990px;${pop(31.7)};font-weight:900;font-size:120px;letter-spacing:2px;line-height:1">BOOK NOW</div>
+ <div class="abs c" style="top:1150px;${st(32.0,30)}"><span style="display:inline-block;background:#f6f0e8;color:#2a1d15;font-weight:700;font-size:42px;padding:16px 40px;border-radius:50px">bodyshapewellness.com</span></div>
+ <div class="abs c" style="top:1270px;font-size:30px;color:#e6d8c6;letter-spacing:1px;opacity:${A(32.2)}">+356 9901 5222 · Sliema, Malta</div>
+ <div class="abs c" style="top:1340px;left:120px;right:120px;font-size:23px;font-style:italic;color:#bba98f;opacity:${A(32.3)}">Individual client results. Results vary from person to person.</div></div>`;}
+if(T<31.0) h+=`<div class="abs" style="left:906px;top:110px;width:120px;height:120px">${logoSVG('#F2EBD9','L')}</div>`;
+document.getElementById('r').innerHTML=h;
+</script></body></html>
